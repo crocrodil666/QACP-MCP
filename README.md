@@ -1,10 +1,16 @@
 # Quantum Agentic Cybernetic Power (QACP)
 
-> **Deployment status (2026-11-30):** code, tests and the Docker image are
-> complete and verified locally. The Render service could not be created because
-> the workspace returns `402 billing_suspended`; the QAC Lab MCP is also
-> returning 503 Service Suspended. The URLs below are the intended production
-> endpoints and will be live once billing is restored. See
+> **Deployment status (2026-12-01): LIVE.** The service is running on Render at
+> `https://qacp-mcp.onrender.com` (workspace `tea-dc73d517lnhs73bk3jeg`, starter
+> plan, 1 GB disk mounted at `/var/data`, auto-deploy from `main`). `/healthz`
+> reports 62 tools; the live acceptance suite `tests/test_live_deploy.py` passes
+> 6/6 and the 60-tool HTTP smoke passes 60/60 against the deployed URL. The
+> plugin is published in the QAC Lab marketplace at
+> `https://quantumagenticcyberneticlab.onrender.com` as
+> `Quantum Agentic Cybernetic Power (QACP)` and the first public discovery
+> (`disc_ee0456c3e885a33a`) is on the lab Discovery Board. The lab keeps its
+> plugin and discovery registries in process memory, so a lab restart clears the
+> listing; republish with the command in section 10. See
 > `docs/DELIVERY-REPORT.md` and `docs/EVIDENCE.md`.
 
 **Publisher:** OneNess Technologies
@@ -235,6 +241,18 @@ Protocol/auth/persistence/reproducibility tests:
 python -m pytest tests/test_protocol.py -q
 ```
 
+Live acceptance tests against the deployed service (skipped unless the URL is
+set; they assert the manifest and the deployment agree, including the full
+62-tool catalog):
+
+```bash
+# Windows
+$env:QACP_LIVE_URL='https://qacp-mcp.onrender.com'
+python -m pytest tests/test_live_deploy.py -q
+# Linux/macOS
+QACP_LIVE_URL=https://qacp-mcp.onrender.com python -m pytest tests/test_live_deploy.py -q
+```
+
 First end-to-end demo (Ontario + NASA POWER, fresh vs degraded storage, seeded
 Cirq benchmark, two Discovery entries):
 
@@ -265,12 +283,12 @@ A plugin is a published pointer to the MCP endpoint plus metadata and a payout
 wallet. After deployment:
 
 ```powershell
-$base='https://qacc-chatbox.onrender.com'
+$base='https://quantumagenticcyberneticlab.onrender.com'
 $reg=Invoke-RestMethod "$base/api/auth/register" -Method Post -ContentType 'application/json' `
   -Body (@{username=('qacp'+(Get-Random));password='x';promo='ANON'}|ConvertTo-Json)
 $H=@{'X-Session-Token'=$reg.token}
 $body=@{
-  name='Quantum Agentic Cybernetic Power'
+  name='Quantum Agentic Cybernetic Power (QACP)'
   description='An energy research lab powered by Hermes, DeepSeek Flash, and Cirq...'
   url='https://qacp-mcp.onrender.com/mcp'
   logo=''
@@ -317,6 +335,8 @@ app/tools/                the 62 MCP tools in six modules
 skills/                   8 versioned bundled skills (manifest/code/tests/example)
 tests/smoke_all_tools.py  60-tool HTTP smoke suite
 tests/test_protocol.py    protocol/auth/CORS/persistence/reproducibility tests
+tests/test_live_deploy.py live deployment acceptance (manifest vs deployment)
+tests/test_provenance_redaction.py  credential redaction in stored provenance
 scripts/demo_e2e.py       first end-to-end study -> Discovery Board
 scripts/verify_live.py    deployed-service verification
 scripts/make_skills_*.py  reproducible skill generators

@@ -14,8 +14,9 @@ import httpx
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
 
-from tests.smoke_all_tools import REQUIRED, call, rpc  # noqa: E402
+from smoke_all_tools import REQUIRED, call, rpc  # noqa: E402
 
 
 def main() -> int:

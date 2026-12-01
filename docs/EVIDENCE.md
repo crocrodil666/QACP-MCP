@@ -1,8 +1,9 @@
 # QACP delivery evidence
 
-Date: 2026-11-30 (workspace date)
+Date: 2026-12-01 (deployment day; local evidence gathered 2026-11-30)
 Repository: https://github.com/crocrodil666/QACP-MCP (public, branch `main`)
 Publisher: OneNess Technologies
+Live service: https://qacp-mcp.onrender.com
 
 ## Status summary
 
@@ -17,14 +18,27 @@ Publisher: OneNess Technologies
 | First end-to-end Ontario + NASA POWER demo | PASS (see numbers below) |
 | Live public data connectors | PASS |
 | GitHub push | PASS (commit `e07e813` plus follow-ups) |
-| Render deployment | **BLOCKED: `billing_suspended` (HTTP 402)** for every plan, including free |
-| QAC Lab marketplace publish | **BLOCKED**: `qacc-mcp` returns 503 Service Suspended; chatbox behind a Cloudflare challenge; no live endpoint exists to publish |
+| Render deployment | **LIVE**: `srv-dc75hhu8bjmc73f583rg` in workspace `tea-dc73d517lnhs73bk3jeg`, `https://qacp-mcp.onrender.com`, deploy `ca71500`, 1 GB disk at `/var/data` |
+| QAC Lab marketplace publish | **LIVE**: plugin `plugin_c457964cd7dc` public on `https://quantumagenticcyberneticlab.onrender.com`, 1 install, 0.017 TOR payout attempted |
+| Live acceptance tests (`tests/test_live_deploy.py`) | **6/6 PASS** against the deployed URL |
+| Live 60-tool smoke (`tests/smoke_all_tools.py --url`) | **60/60 PASS** against the deployed URL |
+| Live `scripts/verify_live.py` | **PASS** in 13.4 s (live IESO 8,784 rows, live NASA POWER, SSE, persistence read-back) |
+| First public discovery | `disc_ee0456c3e885a33a` on the lab board, mirrored from durable `disc_7d82aa389453` |
 
-The blocker is external to the code: Render reports the workspace's billing as
-suspended, and all existing services in the workspace show `suspended: true`.
-No service can be created or resumed until the payment method is fixed in the
-Render dashboard. The QAC Lab MCP and chatbox are also suspended/challenged, so
-a marketplace listing cannot be registered right now.
+The original blocker was external to the code: the first Render workspace
+(`tea-da93b7hf2nfc73e599sg`) reported its billing as suspended (`402` for every
+plan) and all of its services showed `suspended: true`. Deploying from the
+workspace whose billing is in good standing (`tea-dc73d517lnhs73bk3jeg`) removed
+the blocker; the live results above come from that service.
+
+One defect surfaced only because of the live deploy and is fixed: the first
+`/healthz` reported `"tools": 0` and `tools/list` returned `[]`. `.gitignore`
+used a bare `_*` pattern that also matched `__init__.py`, so
+`app/__init__.py` and `app/tools/__init__.py` were never committed and the
+container imported `app` as a namespace package with no tools. The pattern is
+now anchored to the repository root (`/_*`), both package inits are tracked, and
+`tests/test_live_deploy.py` fails if the deployed catalog is not exactly 62
+tools.
 
 ## End-to-end demo results
 
@@ -128,8 +142,10 @@ $p=Invoke-RestMethod "$base/api/plugins" -Method Post -ContentType 'application/
 Invoke-RestMethod "$base/api/plugins/$($p.plugin.id)/install" -Method Post -Headers $H
 ```
 
-The QAC Lab MCP must be resumed first (it returned 503 Service Suspended), and
-the chatbox must be reachable past its Cloudflare challenge.
+The QAC Lab MCP that the lab used to bridge (`qacc-mcp`, and later `qacb-mcp`)
+is independent of this listing: the marketplace stores only the `/mcp` URL, so
+the plugin works whether or not the lab's own bridge service is up. The lab is
+live now and the publish/install calls above returned `201` and `200`.
 
 ## Known limitations
 
@@ -143,4 +159,43 @@ the chatbox must be reachable past its Cloudflare challenge.
 - `MCP_ALLOW_ANONYMOUS=true` is the default so the QAC chat-bridge can install
   and call the public read-only tools. Set it to `false` and provide
   `MCP_AUTH_TOKEN` for a private deployment.
+
+## Live deployment evidence (2026-12-01)
+
+**Service:** https://qacp-mcp.onrender.com
+
+| Item | Observed |
+|---|---|
+| Render service | `srv-dc75hhu8bjmc73f583rg`, workspace `tea-dc73d517lnhs73bk3jeg`, plan starter (0.5c-512mb), region oregon, autoDeploy on commit, health check `/healthz` |
+| Disk | `dsk-dc75i6m8bmc73f5a5hg`, 1 GB at `/var/data` (`db_path` `/var/data/qacp.sqlite3`) |
+| Build | commit `ca71500`: `build_in_progress` -> `update_in_progress` -> `live` |
+| `/healthz` | 200, `{"ok":true,"service":"qacp-mcp","tools":62,"deepseek":false,"storage":{...skills:8}}` |
+| `tools/list` | 62 unique tool names |
+| `tests/test_live_deploy.py` (`QACP_LIVE_URL`) | **6 passed** |
+| `tests/smoke_all_tools.py --url .../mcp` | **RESULT: 60/60 PASS** |
+| `scripts/verify_live.py --url ...` | **RESULT: PASS**, 13.4 s; live IESO 8,784 rows (mean 15,986 MW, peak 23,852 MW); live NASA POWER 48 rows (mean GHI 310.7 W/m2); SSE 200; persistence read-back `true` |
+
+**Public discovery:** `disc_ee0456c3e885a33a` on the lab board, mirrored from the
+durable record `disc_7d82aa389453` (`status: reproduced`) on the service:
+
+- `run_matched_benchmark` run twice with `samples=80, qubits=3, shots=512,
+  seed=20251201` returned the same `input_hash 2193cccbd28370af` and identical
+  arm scores; only `runtime_s` and `encoding_decoding_s` differ.
+- Arms (test MSE): `classical_baseline` 0.409494, `classical_agent_fusion`
+  0.473792, `agent_fusion_cirq` 0.920016; `best_arm` classical_baseline,
+  `advantage_claimed` false.
+- PV-only microgrid dispatch on the same 24-hour profile: peak 0.96 -> 0.47 MW
+  (51.04% reduction), unmet energy down 83.86%.
+
+**Marketplace:** `POST /api/plugins` -> 201 `plugin_c457964cd7dc`;
+`POST /api/plugins/plugin_c457964cd7dc/install` -> 200, `downloads: 1`,
+`paid: true` (0.017 TOR to `TOR1os3f7vcw4n3clhd2twdf6rbffvsjxofuonion`);
+`GET /api/plugins` lists `plugin_qacc_official` and `plugin_c457964cd7dc`;
+`GET /api/discoveries/all` lists `disc_ee0456c3e885a33a` (public) and the seeded
+`disc_seed_01`.
+
+**Repository access:** `OneNessTORBlockchain` is listed as a collaborator on
+`crocrodil666/QACP-MCP`. A repository with the same name cannot be created
+inside a personal account by another user's token, so the collaborator route is
+the correct one.
 
