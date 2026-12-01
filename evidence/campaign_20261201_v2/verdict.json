@@ -291,5 +291,5 @@
   "rounds_verified": 20,
   "schema": "qacp-verdict/1.0.0",
   "verifier_is_separate_process": true,
-  "verifier_process_pid": 34452
+  "verifier_process_pid": 5440
 }
