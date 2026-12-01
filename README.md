@@ -1,5 +1,12 @@
 # Quantum Agentic Cybernetic Power (QACP)
 
+> **Deployment status (2026-11-30):** code, tests and the Docker image are
+> complete and verified locally. The Render service could not be created because
+> the workspace returns `402 billing_suspended`; the QAC Lab MCP is also
+> returning 503 Service Suspended. The URLs below are the intended production
+> endpoints and will be live once billing is restored. See
+> `docs/DELIVERY-REPORT.md` and `docs/EVIDENCE.md`.
+
 **Publisher:** OneNess Technologies
 **Slug:** `quantum-agentic-cybernetic-power`
 **MCP endpoint:** `https://qacp-mcp.onrender.com/mcp`
