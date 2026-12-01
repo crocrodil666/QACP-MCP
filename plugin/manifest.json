@@ -16,6 +16,7 @@
     "header": "Authorization: Bearer <MCP_AUTH_TOKEN>"
   },
   "tools": 62,
+  "lab_bridge_aliases": ["ping", "getHealth", "askCaptain"],
   "categories": ["grid", "renewables", "batteries", "nuclear", "atomic", "wireless-power", "quantum", "agents", "runs", "discovery-board"],
   "skills": 8,
   "logo": "",

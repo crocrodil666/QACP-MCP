@@ -19,11 +19,12 @@ Live service: https://qacp-mcp.onrender.com
 | Live public data connectors | PASS |
 | GitHub push | PASS (commit `e07e813` plus follow-ups) |
 | Render deployment | **LIVE**: `srv-dc75hhu8bjmc73f583rg` in workspace `tea-dc73d517lnhs73bk3jeg`, `https://qacp-mcp.onrender.com`, deploy `ca71500`, 1 GB disk at `/var/data` |
-| QAC Lab marketplace publish | **LIVE**: plugin `plugin_c457964cd7dc` public on `https://quantumagenticcyberneticlab.onrender.com`, 1 install, 0.017 TOR payout attempted |
+| QAC Lab marketplace publish | **LIVE**: plugin `plugin_qacp_power` public on `https://quantumagenticcyberneticlab.onrender.com` (seeded in the lab repo), 1 install, 0.017 TOR payout attempted |
 | Live acceptance tests (`tests/test_live_deploy.py`) | **6/6 PASS** against the deployed URL |
 | Live 60-tool smoke (`tests/smoke_all_tools.py --url`) | **60/60 PASS** against the deployed URL |
 | Live `scripts/verify_live.py` | **PASS** in 13.4 s (live IESO 8,784 rows, live NASA POWER, SSE, persistence read-back) |
-| First public discovery | `disc_ee0456c3e885a33a` on the lab board, mirrored from durable `disc_7d82aa389453` |
+| First public discovery | `disc_qacp_benchmark` on the lab board (seeded), mirrored from durable `disc_7d82aa389453` |
+| Lab bridge compatibility | the lab's `MCP_URL` points here; `ping`, `getHealth`, `askCaptain` resolve as aliases without changing the 62-tool catalog |
 
 The original blocker was external to the code: the first Render workspace
 (`tea-da93b7hf2nfc73e599sg`) reported its billing as suspended (`402` for every
@@ -175,8 +176,9 @@ live now and the publish/install calls above returned `201` and `200`.
 | `tests/smoke_all_tools.py --url .../mcp` | **RESULT: 60/60 PASS** |
 | `scripts/verify_live.py --url ...` | **RESULT: PASS**, 13.4 s; live IESO 8,784 rows (mean 15,986 MW, peak 23,852 MW); live NASA POWER 48 rows (mean GHI 310.7 W/m2); SSE 200; persistence read-back `true` |
 
-**Public discovery:** `disc_ee0456c3e885a33a` on the lab board, mirrored from the
-durable record `disc_7d82aa389453` (`status: reproduced`) on the service:
+**Public discovery:** `disc_qacp_benchmark` on the lab board (seeded in the lab
+repository, so it survives restarts), mirrored from the durable record
+`disc_7d82aa389453` (`status: reproduced`) on the service:
 
 - `run_matched_benchmark` run twice with `samples=80, qubits=3, shots=512,
   seed=20251201` returned the same `input_hash 2193cccbd28370af` and identical
@@ -187,12 +189,15 @@ durable record `disc_7d82aa389453` (`status: reproduced`) on the service:
 - PV-only microgrid dispatch on the same 24-hour profile: peak 0.96 -> 0.47 MW
   (51.04% reduction), unmet energy down 83.86%.
 
-**Marketplace:** `POST /api/plugins` -> 201 `plugin_c457964cd7dc`;
-`POST /api/plugins/plugin_c457964cd7dc/install` -> 200, `downloads: 1`,
-`paid: true` (0.017 TOR to `TOR1os3f7vcw4n3clhd2twdf6rbffvsjxofuonion`);
-`GET /api/plugins` lists `plugin_qacc_official` and `plugin_c457964cd7dc`;
-`GET /api/discoveries/all` lists `disc_ee0456c3e885a33a` (public) and the seeded
-`disc_seed_01`.
+**Marketplace:** the lab seeds QACP from its own `app.py` (`plugin_qacp_power`,
+public, URL `https://qacp-mcp.onrender.com/mcp`); a separate live publish returned
+201 and a live install returned 200 with `downloads: 1`, `paid: true` (0.017 TOR
+to `TOR1os3f7vcw4n3clhd2twdf6rbffvsjxofuonion`). `GET /api/plugins` lists
+`plugin_qacb_official` (biotech) and `plugin_qacp_power`; `GET /api/discoveries/all`
+lists `disc_qacp_benchmark` (public) and the seeded `disc_seed_01`. The lab's
+`MCP_URL` is `https://qacp-mcp.onrender.com`, so its "Ping MCP" and "Run
+getHealth" probes and its `askCaptain` chat fallback are answered through the
+compatibility aliases added in `app/http_server.py`.
 
 **Repository access:** `OneNessTORBlockchain` is listed as a collaborator on
 `crocrodil666/QACP-MCP`. A repository with the same name cannot be created

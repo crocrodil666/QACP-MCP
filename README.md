@@ -7,10 +7,11 @@
 > 6/6 and the 60-tool HTTP smoke passes 60/60 against the deployed URL. The
 > plugin is published in the QAC Lab marketplace at
 > `https://quantumagenticcyberneticlab.onrender.com` as
-> `Quantum Agentic Cybernetic Power (QACP)` and the first public discovery
-> (`disc_ee0456c3e885a33a`) is on the lab Discovery Board. The lab keeps its
-> plugin and discovery registries in process memory, so a lab restart clears the
-> listing; republish with the command in section 10. See
+> `Quantum Agentic Cybernetic Power (QACP)` (`plugin_qacp_power`, seeded from the
+> lab repository so it survives restarts) and the first public discovery
+> (`disc_qacp_benchmark`) is on the lab Discovery Board. The lab's `MCP_URL`
+> already points at this service, and `/mcp` answers the lab's legacy bridge
+> names (`ping`, `getHealth`, `askCaptain`) as well as the 62-tool catalog. See
 > `docs/DELIVERY-REPORT.md` and `docs/EVIDENCE.md`.
 
 **Publisher:** OneNess Technologies
@@ -31,7 +32,7 @@ invents measurements.
 
 | Area | Implementation |
 |---|---|
-| Transport | Streamable HTTP `POST /mcp` (stateless JSON-RPC 2.0) + `GET /mcp` SSE heartbeat, plus local stdio via the official SDK |
+| Transport | Streamable HTTP `POST /mcp` (stateless JSON-RPC 2.0) + `GET /mcp` SSE heartbeat, plus local stdio via the official SDK. The QAC Lab bridge names `ping`, `getHealth` and `askCaptain` are accepted as aliases for `ping`, `get_server_info` and `ask_hermes`, so the lab's own probes keep working against this deployment |
 | Tools | 60 required tools + `ask_hermes` + `get_server_info` = **62** |
 | Data | IESO, NASA POWER, NASA PCoE battery archives, Sandia ESS, IAEA LiveChart/PRIS, NIST ASD, OSTI/ORNL, EIA (optional key) |
 | Models | PV (NOCT/PR), wind power curve, greedy dispatch, two LP dispatches (unmet-min and peak-shaving), battery fade fits, wireless circuit models, decay/energy-balance audits |

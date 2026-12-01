@@ -82,3 +82,10 @@ def test_repeated_read_only_call_is_byte_stable():
     second = call("search_discoveries", {"query": "reproducibility"})
     assert first["ok"] is True and second["ok"] is True
     assert first["data"] == second["data"]
+
+
+def test_lab_bridge_legacy_names_resolve():
+    """The QAC Lab UI probes `ping` and `getHealth` on whatever MCP_URL it has."""
+    assert call("ping")["ok"] is True
+    health = call("getHealth")
+    assert health["ok"] is True and health["tool"] == "get_server_info"

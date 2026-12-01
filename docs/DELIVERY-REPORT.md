@@ -6,7 +6,7 @@
 **Repository:** https://github.com/crocrodil666/QACP-MCP (public, `main`, current head; `OneNessTORBlockchain` added as collaborator)
 **Render workspace:** `tea-dc73d517lnhs73bk3jeg` (service `srv-dc75hhu8bjmc73f583rg`)
 **Live service:** https://qacp-mcp.onrender.com (`/mcp`, `/healthz`)
-**Marketplace:** https://quantumagenticcyberneticlab.onrender.com (plugin `plugin_c457964cd7dc`, public discovery `disc_ee0456c3e885a33a`)
+**Marketplace:** https://quantumagenticcyberneticlab.onrender.com (plugin `plugin_qacp_power`, public discovery `disc_qacp_benchmark`)
 **Local project folder:** `C:\Users\KATHY\.cline\data\workspaces\chat\qacp-mcp`
 
 ## 1. Delivery summary
@@ -32,10 +32,11 @@ benchmark.
 `crocrodil666/QACP-MCP` `main` (deploy `ca71500`) with a 1 GB disk at
 `/var/data`. `/healthz` reports 62 tools. Verified against the live URL:
 `tests/test_live_deploy.py` 6/6 and `tests/smoke_all_tools.py` 60/60. The plugin
-is published in the QAC Lab marketplace (`plugin_c457964cd7dc`, public, 1
-install, 0.017 TOR payout attempted) and the first public discovery
-`disc_ee0456c3e885a33a` is on the lab Discovery Board, mirrored from the durable
-record `disc_7d82aa389453` on this server.
+is published in the QAC Lab marketplace (`plugin_qacp_power`, public, 1 install,
+0.017 TOR payout attempted) and the first public discovery
+`disc_qacp_benchmark` is on the lab Discovery Board, mirrored from the durable
+record `disc_7d82aa389453` on this server. Both are seeded in the lab's own
+`app.py`, so a lab restart re-creates them instead of dropping the listing.
 
 The earlier blocker was resolved by moving the deployment to a workspace whose
 billing is in good standing; the original workspace `tea-da93b7hf2nfc73e599sg`
@@ -153,10 +154,12 @@ Invoke-RestMethod "$base/api/plugins/$($p.plugin.id)/install" -Method Post -Head
 ```
 
 The lab keeps `PLUGINS`, `DISCOVERIES` and `SESSIONS` in process memory and its
-runtime is `python` + `gunicorn app:app`, so a service restart clears the listing
-and any unexpired session; rerun the block above (and any public discovery) after
-a restart. Sessions live 5 minutes without a promo code, `7UP` grants 7 days and
-`ANON` grants unlimited access.
+runtime is `python` + `gunicorn app:app`, so a restart clears sessions and any
+ad-hoc publish. QACP itself is seeded by the lab (`plugin_qacp_power` with its
+`disc_qacp_benchmark` discovery), so the listing reappears on every boot. Rerun
+the block above only when publishing a different service. Sessions live 5
+minutes without a promo code, `7UP` grants 7 days and `ANON` grants unlimited
+access.
 
 5. Mirror a durable finding to the public Discovery Board
    (`POST /api/discoveries` with `visibility:"public"`, `attr_username`,
@@ -188,9 +191,11 @@ a restart. Sessions live 5 minutes without a promo code, `7UP` grants 7 days and
 - `MCP_ALLOW_ANONYMOUS=true` is the default so the QAC chat-bridge (which sends
   no auth header) can install and call the public read-only tools. Set it to
   `false` and provide `MCP_AUTH_TOKEN` for a private deployment.
-- The marketplace keeps plugins and discoveries in process memory; a lab restart
-  clears them and the publish step must be rerun. The service's own Discovery
-  Board is durable (SQLite on the Render disk).
+- The marketplace keeps plugins and discoveries in process memory and rebuilds
+  them from `_seed()` in the lab's `app.py` on every start. QACP and its discovery
+  are part of that seed (`plugin_qacp_power`, `disc_qacp_benchmark`), so they
+  survive restarts; ad-hoc publishes and sessions do not. The service's own
+  Discovery Board is durable (SQLite on the Render disk).
 
 ## 7. Live evidence (2026-12-01)
 
@@ -203,9 +208,10 @@ a restart. Sessions live 5 minutes without a promo code, `7UP` grants 7 days and
 | `python scripts/verify_live.py --url https://qacp-mcp.onrender.com` | **PASS** in 13.4 s |
 | Live IESO connector | 8,784 hourly rows, mean 15,986 MW, peak 23,852 MW |
 | Live NASA POWER connector | 48 hourly rows, mean GHI 310.7 W/m2 |
-| Plugin published | `plugin_c457964cd7dc`, public, URL `https://qacp-mcp.onrender.com/mcp` |
+| Plugin published | `plugin_qacp_power`, public, URL `https://qacp-mcp.onrender.com/mcp`, seeded in the lab repo |
 | Plugin installed | `downloads: 1`, `paid: true`, 0.017 TOR to the collector wallet |
-| Public discovery | `disc_ee0456c3e885a33a` (lab), durable mirror `disc_7d82aa389453` (`reproduced`) |
+| Public discovery | `disc_qacp_benchmark` (lab, seeded), durable mirror `disc_7d82aa389453` (`reproduced`) |
+| Lab bridge (`MCP_URL`) | points at this service; `ping`, `getHealth`, `askCaptain` resolve through the compatibility aliases |
 | GitHub collaborator | `OneNessTORBlockchain` on `crocrodil666/QACP-MCP` |
 
 The public discovery is a negative result, reported as such: two identical seeded

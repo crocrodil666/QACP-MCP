@@ -64,6 +64,25 @@ def _error(rid: Any, code: int, message: str, data: Any = None) -> dict[str, Any
     return {"jsonrpc": "2.0", "id": rid, "error": err}
 
 
+def _legacy_call(name: str, args: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    """Map the QAC Lab bridge's legacy tool names onto this server's catalog.
+
+    The lab's own UI probes `ping` and `getHealth`, and its chat bridge falls
+    back to `askCaptain` when its local model is unavailable. Keeping those
+    names working means the marketplace bridge can install this plugin without
+    a translation layer on the lab side.
+    """
+    lowered = name.strip().lower()
+    if lowered == "ping":
+        return "ping", args
+    if lowered in {"gethealth", "health", "get_health"}:
+        return "get_server_info", args
+    if lowered in {"askcaptain", "ask_captain"}:
+        question = args.get("question") or args.get("message") or args.get("objective") or ""
+        return "ask_hermes", {"question": str(question), "context": str(args.get("context") or "")}
+    return name, args
+
+
 def _handle(req: dict[str, Any]) -> dict[str, Any] | None:
     rid = req.get("id")
     method = req.get("method", "")
@@ -90,7 +109,14 @@ def _handle(req: dict[str, Any]) -> dict[str, Any] | None:
         args = params.get("arguments") or {}
         if not isinstance(args, dict):
             return _error(rid, -32602, "arguments must be an object")
-        result = call_tool(name, args)
+        name, args = _legacy_call(str(name), args)
+        if name == "ping":
+            result = {"ok": True, "tool": "ping", "summary": "pong: qacp-mcp is reachable",
+                      "data": {"server": SERVER_NAME, "version": SERVER_VERSION,
+                               "tools": len(TOOLS)}, "warnings": [], "provenance": [],
+                      "metrics": {}, "chart": None, "next_steps": []}
+        else:
+            result = call_tool(name, args)
         return {"jsonrpc": "2.0", "id": rid, "result": {
             "content": [{"type": "text", "text": json.dumps(result, indent=2, default=str)}],
             "structuredContent": result,

@@ -91,6 +91,20 @@ def test_tool_call_content_shape(server):
     assert payload["ok"] is True and payload["data"]["output_state_fidelity"] > 0.99
 
 
+def test_lab_bridge_legacy_tool_aliases(server):
+    """The QAC Lab bridge probes ping/getHealth and falls back to askCaptain."""
+    ping = json.loads(rpc(server, "tools/call", {"name": "ping", "arguments": {}})
+                      .json()["result"]["content"][0]["text"])
+    assert ping["ok"] is True and ping["tool"] == "ping" and ping["data"]["tools"] == 62
+    health = json.loads(rpc(server, "tools/call", {"name": "getHealth", "arguments": {}})
+                        .json()["result"]["content"][0]["text"])
+    assert health["ok"] is True and health["tool"] == "get_server_info"
+    captain = json.loads(rpc(server, "tools/call", {
+        "name": "askCaptain", "arguments": {"message": "status", "entity": "agent:metis"}})
+        .json()["result"]["content"][0]["text"])
+    assert captain["tool"] == "ask_hermes", captain
+
+
 def test_unknown_tool_and_method(server):
     payload = json.loads(rpc(server, "tools/call", {"name": "nope", "arguments": {}})
                          .json()["result"]["content"][0]["text"])
