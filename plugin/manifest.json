@@ -44,6 +44,6 @@
   ],
   "install": {
     "marketplace": "Publish this manifest in the QAC Lab Plugins directory (public=true), pointing url at the /mcp endpoint.",
-    "qac_lab_api": "POST https://qacc-chatbox.onrender.com/api/plugins with X-Session-Token and {name, description, url, tor_wallet, public}"
+    "qac_lab_api": "POST https://quantumagenticcyberneticlab.onrender.com/api/plugins with X-Session-Token and {name, description, url, tor_wallet, public}"
   }
 }
