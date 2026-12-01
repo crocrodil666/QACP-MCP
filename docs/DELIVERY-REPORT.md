@@ -3,7 +3,7 @@
 **Project:** Quantum Agentic Cybernetic Power
 **Publisher:** OneNess Technologies
 **Date:** 2026-11-30
-**Repository:** https://github.com/crocrodil666/QACP-MCP (public, `main`, head 0c4c368)
+**Repository:** https://github.com/crocrodil666/QACP-MCP (public, `main`, current head)
 **Local project folder:** `C:\Users\KATHY\.cline\data\workspaces\chat\qacp-mcp`
 
 ## 1. Delivery summary
