@@ -36,6 +36,7 @@ def main() -> int:
     ap.add_argument("--auth-token", default="")
     ap.add_argument("--eia-key", default="")
     ap.add_argument("--disk-gb", type=int, default=1)
+    ap.add_argument("--no-wait", action="store_true")
     a = ap.parse_args()
 
     key = os.environ.get("RENDER_API_KEY", "")
@@ -60,7 +61,7 @@ def main() -> int:
         env_vars.append({"key": "EIA_API_KEY", "value": a.eia_key})
 
     body = {
-        "type": "web",
+        "type": "web_service",
         "name": a.name,
         "ownerId": a.owner,
         "repo": a.repo,
@@ -93,7 +94,13 @@ def main() -> int:
 
         # wait for the initial deploy
         status, deploy = "created", {}
-        for _ in range(120):
+        if a.no_wait:
+            d = c.get(API + "/services/" + sid + "/deploys", params={"limit": 1})
+            items = d.json() if d.status_code == 200 else []
+            deploy = items[0].get("deploy", {}) if items else {}
+            status = deploy.get("status", "queued")
+            print("not waiting; deploy status:", status)
+        for _ in range(0 if a.no_wait else 120):
             time.sleep(15)
             d = c.get(API + "/services/" + sid + "/deploys", params={"limit": 1})
             items = d.json() if d.status_code == 200 else []
