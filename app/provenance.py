@@ -53,7 +53,7 @@ class FetchResult:
             source_id=self.source_id or "",
             provider=(src or {}).get("provider", ""),
             title=(src or {}).get("title", self.url),
-            url=self.final_url or self.url,
+            url=_sanitize_url(self.final_url or self.url),
             retrieved_at=self.retrieved_at or now_iso(),
             license=(src or {}).get("license", "see source"),
             checksum_sha256=self.checksum,
@@ -106,6 +106,30 @@ def provenance_for_cache(source_id: str) -> Provenance | None:
         cached=Path(src["payload_path"]).exists() if src["payload_path"] else False,
         notes=json.dumps(src.get("meta", {}))[:400],
     )
+
+def _sanitize_query(params: Mapping[str, Any] | None) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in (params or {}).items():
+        lk = str(k).lower()
+        if any(s in lk for s in ("api_key", "apikey", "token", "password", "secret")):
+            out[k] = "[redacted]"
+        else:
+            out[k] = v
+    return out
+
+
+def _sanitize_url(url: str) -> str:
+    if "?" not in url:
+        return url
+    base, _, query = url.partition("?")
+    parts = []
+    for pair in query.split("&"):
+        key = pair.split("=", 1)[0].lower()
+        if any(s in key for s in ("api_key", "apikey", "token", "password", "secret")):
+            parts.append(pair.split("=", 1)[0] + "=[redacted]")
+        else:
+            parts.append(pair)
+    return base + "?" + "&".join(parts)
 
 
 def fetch(
@@ -199,11 +223,12 @@ def fetch(
 
     if result.ok:
         save_source({
-            "source_id": sid, "provider": provider, "title": title, "url": result.final_url or url,
+            "source_id": sid, "provider": provider, "title": title,
+            "url": _sanitize_url(result.final_url or url),
             "retrieved_at": result.retrieved_at, "license": license, "checksum_sha256": checksum,
             "timezone": timezone, "units": units, "nature": nature,
             "payload_path": str(payload_path) if result.content else "",
-            "meta": {**dict(meta or {}), "query": dict(params or {}),
+            "meta": {**dict(meta or {}), "query": _sanitize_query(params),
                      "content_type": result.content_type, "bytes": len(result.content),
                      "status": result.status},
         })
