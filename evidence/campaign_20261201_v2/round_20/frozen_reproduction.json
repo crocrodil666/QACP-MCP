@@ -1,0 +1,105 @@
+{
+  "beats_identity_on_fresh": true,
+  "fresh_input_hash": "74e6916fea64cb19",
+  "fresh_seed": 20260303,
+  "frozen_key": "0d873fd8892cadef",
+  "frozen_rules": 3,
+  "frozen_stack": [
+    {
+      "kind": "xor_prev_row",
+      "params": {
+        "offset": 1
+      }
+    },
+    {
+      "kind": "affine",
+      "params": {
+        "a": 3,
+        "c": 0
+      }
+    },
+    {
+      "kind": "permute",
+      "params": {
+        "perm": [
+          0,
+          1,
+          3,
+          2,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  ],
+  "generalises_to_fresh": true,
+  "note": "fresh cases come from a seed the runner never trains on; the verifier re-runs this scoring in its own process with --fresh",
+  "scores": {
+    "dev": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.332835478,
+      "ok": true,
+      "rows": 64,
+      "scored_rows": 64,
+      "stack_key": "0d873fd8892cadef",
+      "stack_kinds": [
+        "xor_prev_row",
+        "affine",
+        "permute"
+      ]
+    },
+    "fresh": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.314453125,
+      "ok": true,
+      "rows": 64,
+      "scored_rows": 64,
+      "stack_key": "0d873fd8892cadef",
+      "stack_kinds": [
+        "xor_prev_row",
+        "affine",
+        "permute"
+      ]
+    },
+    "fresh_affine_reference": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.329764093,
+      "ok": true,
+      "rows": 64,
+      "scored_rows": 64,
+      "stack_key": "c0129daf0eafbb01",
+      "stack_kinds": [
+        "affine"
+      ]
+    },
+    "fresh_identity_baseline": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.32578125,
+      "ok": true,
+      "rows": 64,
+      "scored_rows": 64,
+      "stack_key": "4f53cda18c2baa0c",
+      "stack_kinds": []
+    },
+    "test": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.339307598,
+      "ok": true,
+      "rows": 64,
+      "scored_rows": 64,
+      "stack_key": "0d873fd8892cadef",
+      "stack_kinds": [
+        "xor_prev_row",
+        "affine",
+        "permute"
+      ]
+    }
+  }
+}

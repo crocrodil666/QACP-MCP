@@ -1,0 +1,32 @@
+{
+  "campaign_id": "loadtest_50",
+  "fresh_replay": {
+    "ok": false,
+    "reason": "no frozen stack recorded in the manifest"
+  },
+  "manifest": "manifest.json",
+  "manifest_sha256_recomputed": "999e8c35b63e283a167a2ced5275a5e186b1c27160398af3c2eb4dbf85e7b810",
+  "manifest_sha256_recorded": "999e8c35b63e283a167a2ced5275a5e186b1c27160398af3c2eb4dbf85e7b810",
+  "rounds": [
+    {
+      "artifact_count": 2,
+      "artifact_failures": [],
+      "artifacts_ok": true,
+      "expected_hash": "9fef71bdfa965f2e774675debb4a0b1fd12b49285424e417d97f92c01a0d9af8",
+      "reason": "artifacts hashed and replay reproduced the recorded result",
+      "recomputed_hash": "9fef71bdfa965f2e774675debb4a0b1fd12b49285424e417d97f92c01a0d9af8",
+      "replay_ok": true,
+      "replay_target": "round_01",
+      "round_id": "round_01",
+      "title": "Validate the invented benchmark, scorer and reference outputs",
+      "verdict": "verified"
+    }
+  ],
+  "rounds_checked": 1,
+  "rounds_failed": 0,
+  "rounds_unverified": 0,
+  "rounds_verified": 1,
+  "schema": "qacp-verdict/1.0.0",
+  "verifier_is_separate_process": true,
+  "verifier_process_pid": 34316
+}

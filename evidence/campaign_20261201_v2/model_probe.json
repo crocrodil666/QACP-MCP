@@ -1,0 +1,27 @@
+{
+  "base_url": "https://ollama.com",
+  "configured": true,
+  "models": {
+    "A": {
+      "model": "deepseek-v4.1-flash:cloud",
+      "prompt_sha256": "f33fd7b42ec088cd6fd5968196eb3d68d8c76df7cf926ef75ac8877dca0b7cdd",
+      "status": 200,
+      "ok": true,
+      "wall_s": 4.449,
+      "eval_count": 29,
+      "answer": "Four",
+      "error": ""
+    },
+    "B": {
+      "model": "mimo-v2.6-flash",
+      "prompt_sha256": "e12eb9b58ab7f5d8afdf2a17f97e49a4c4c2b8001923e282f1dad99623bd6fa6",
+      "status": 200,
+      "ok": true,
+      "wall_s": 2.038,
+      "eval_count": 2,
+      "answer": "4",
+      "error": ""
+    }
+  },
+  "both_ok": true
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "attempts": 1,
+    "call_id": "82b25329-f3d8-4b2b-bd63-607d3acf701e",
+    "dev_input_hash": "b0ed12a5f57d870a",
+    "error": "",
+    "eval_count": 98,
+    "model": "deepseek-v4.1-flash:cloud",
+    "ok": true,
+    "parsed_stack": [
+      {
+        "kind": "affine",
+        "params": {
+          "a": 1,
+          "c": 0
+        }
+      },
+      {
+        "kind": "permute",
+        "params": {
+          "perm": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      }
+    ],
+    "pool": "A",
+    "prompt_sha256": "668f39d32e31a1beaf92889a619cf06e788e18c643c3d17a2456214293415112",
+    "rationale": "Unable to infer a consistent invertible transform from the six development pairs within the allowed rule set; no verified stack can be reported.",
+    "requested_seed": 191001,
+    "status": 200,
+    "text": "{\"stack\": [{\"kind\": \"affine\", \"params\": {\"a\": 1, \"c\": 0}}, {\"kind\": \"permute\", \"params\": {\"perm\": [0, 1, 2, 3, 4, 5, 6, 7]}}], \"rationale\": \"Unable to infer a consistent invertible transform from the six development pairs within the allowed rule set; no verified stack can be reported.\"}",
+    "thinking_chars": 0,
+    "wall_s": 2.106,
+    "worker_id": "hermes-a01"
+  }
+]

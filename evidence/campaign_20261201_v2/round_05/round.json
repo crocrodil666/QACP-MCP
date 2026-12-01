@@ -1,0 +1,94 @@
+{
+  "artifacts": [
+    {
+      "bytes": 476,
+      "path": "round_05/traversal_orders.json",
+      "sha256": "78799ab76f25db2c589e531a353cfa0ad399e5010b167ee1c9b9ad07c6772cce"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_05",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:19Z",
+  "metrics": {
+    "agents": 16,
+    "all_orders_agree": true,
+    "block_rows": 4,
+    "blocked_ops": 4,
+    "column_wise_ops": 8,
+    "command": "python -m app.campaign.runner --rounds round_05",
+    "digests": {
+      "blocked": "dc76f5c4c068d799f85590a1441ad8120c52d1d285b5506c11541e5141265b00",
+      "column_wise": "dc76f5c4c068d799f85590a1441ad8120c52d1d285b5506c11541e5141265b00",
+      "row_wise": "dc76f5c4c068d799f85590a1441ad8120c52d1d285b5506c11541e5141265b00"
+    },
+    "exit_status": 0,
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "per_byte_rules": 1,
+    "row_wise_ops": 16,
+    "runner_wall_s": 0.017,
+    "stack_key": "1f08e51ef9e8fd24",
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "d41171032163467509137ce3c99b34ee5658af3344782f29e33ee4f410b427d1",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "agents": 16,
+      "block_rows": 4,
+      "seed": 51001,
+      "stack": [
+        {
+          "kind": "xor_prev_row",
+          "params": {
+            "offset": 1
+          }
+        },
+        {
+          "kind": "affine",
+          "params": {
+            "a": 1,
+            "c": 0
+          }
+        },
+        {
+          "kind": "permute",
+          "params": {
+            "perm": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ]
+    },
+    "expect_hash": "b735fac7ab3830b49deb6f860b32bac2df3b3b338467d97ea5e1798bbfe42b35",
+    "module": "app.campaign.rounds",
+    "target": "round_05"
+  },
+  "round_id": "round_05",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:19Z",
+  "status": "completed",
+  "title": "Compare row-wise, column-wise and blocked transformations",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

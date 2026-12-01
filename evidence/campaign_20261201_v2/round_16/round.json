@@ -1,0 +1,66 @@
+{
+  "artifacts": [
+    {
+      "bytes": 493,
+      "path": "round_16/simulated_entanglement.json",
+      "sha256": "76edae4a7404a9e465f03a4ed73f3e3b4ae714ba70053ef0b95db097dd5106d9"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_16",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:25Z",
+  "metrics": {
+    "backend": "cirq.Simulator",
+    "classical_control": {
+      "correlated_fraction": 0.273438,
+      "description": "independent fair bits, matched shots and marginals",
+      "expected_by_chance": 0.25
+    },
+    "command": "python -m app.campaign.runner --rounds round_16",
+    "entanglement_advantage_observed": true,
+    "exit_status": 0,
+    "ghz_mass_sampled": 1.0,
+    "kind": "simulation",
+    "leakage": 0.0,
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "note": "simulated GHZ state versus a matched classical bit-string control",
+    "qubits": 3,
+    "runner_wall_s": 0.041,
+    "seed": 161001,
+    "shots": 512,
+    "state_fidelity": 0.999999966,
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "19836d05fced7e095f010e06c0fed8a47fd9e6abfc3661dc9b097263e11294bb",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "qubits": 3,
+      "seed": 161001,
+      "shots": 512
+    },
+    "expect_hash": "12caa17a41da74697a3b65161a7dde4e3d928bdb79973e09ebd465663ac41a04",
+    "module": "app.campaign.rounds_ext",
+    "target": "round_16"
+  },
+  "round_id": "round_16",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:25Z",
+  "status": "completed",
+  "title": "Test simulated entanglement with a matched classical control",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "rounds_checked": 1,
+  "rounds_verified": 1,
+  "rounds_failed": 0,
+  "rounds_unverified": 0,
+  "verdict": "C:\\Users\\KATHY\\.cline\\data\\workspaces\\chat\\qacp-mcp\\evidence\\loadtest_50\\verdict.json"
+}
+
+--- stderr ---

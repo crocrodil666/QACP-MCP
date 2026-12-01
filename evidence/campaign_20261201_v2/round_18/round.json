@@ -1,0 +1,171 @@
+{
+  "artifacts": [
+    {
+      "bytes": 615,
+      "path": "round_18/py_worker.py",
+      "sha256": "32abe65286b2dce0d22833c3d7a819fcdcb9a50ed559c761bc09600906384bff"
+    },
+    {
+      "bytes": 1451,
+      "path": "round_18/js_worker.mjs",
+      "sha256": "aa72708defd4ceecded7dbe3c17124341257b8052d9f5b989f6e321728eaaa9b"
+    },
+    {
+      "bytes": 830,
+      "path": "round_18/two_languages.json",
+      "sha256": "e10d78cc53b654d1da7f42ee31d9d376778e0b59ad2206e9db77bad5166c8f05"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_18",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:30Z",
+  "metrics": {
+    "command": "python -m app.campaign.runner --rounds round_18",
+    "exit_status": 0,
+    "items": 4,
+    "languages": [
+      "python",
+      "javascript (node)"
+    ],
+    "languages_agree": true,
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "node_available": true,
+    "node_digest": "fb66ce3ce29728fe28bf059c0e3490bdda35d820b4d2a4518f415f78657e12c8",
+    "node_exit": 0,
+    "node_peak_rss_mb": 33.6,
+    "node_policy_violations": [],
+    "node_tags": [
+      "893c1042f2a212b3",
+      "b9f1daa60c6ad662",
+      "3dc0eccd7cd0344b",
+      "da59ee8be1354d6c"
+    ],
+    "node_wall_s": 0.165,
+    "python_digest": "fb66ce3ce29728fe28bf059c0e3490bdda35d820b4d2a4518f415f78657e12c8",
+    "python_exit": 0,
+    "python_peak_rss_mb": 13.0,
+    "python_policy_violations": [],
+    "python_tags": [
+      "893c1042f2a212b3",
+      "b9f1daa60c6ad662",
+      "3dc0eccd7cd0344b",
+      "da59ee8be1354d6c"
+    ],
+    "python_wall_s": 0.383,
+    "rules": 4,
+    "runner_wall_s": 0.683,
+    "stack_key": "dd940fb9a66a9b4c",
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "2dae6236c9170d44db79c379694a6ee64152078f177119cb274c44f2807e4257",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "items": [
+        [
+          3,
+          78,
+          175,
+          76,
+          110,
+          107,
+          1,
+          14
+        ],
+        [
+          156,
+          151,
+          54,
+          173,
+          127,
+          95,
+          239,
+          163
+        ],
+        [
+          203,
+          115,
+          148,
+          116,
+          234,
+          99,
+          176,
+          131
+        ],
+        [
+          236,
+          149,
+          49,
+          95,
+          228,
+          70,
+          98,
+          125
+        ]
+      ],
+      "node_tags": [
+        "893c1042f2a212b3",
+        "b9f1daa60c6ad662",
+        "3dc0eccd7cd0344b",
+        "da59ee8be1354d6c"
+      ],
+      "stack": [
+        {
+          "kind": "nibble_swap",
+          "params": {}
+        },
+        {
+          "kind": "rotl",
+          "params": {
+            "k": 3
+          }
+        },
+        {
+          "kind": "affine",
+          "params": {
+            "a": 137,
+            "c": 51
+          }
+        },
+        {
+          "kind": "permute",
+          "params": {
+            "perm": [
+              3,
+              0,
+              5,
+              2,
+              7,
+              4,
+              1,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    "expect_hash": "9b220cc5c2c0c8e664f6e3df620c5cadf7b91bfd8605b83fbfda00c58a26563b",
+    "module": "app.campaign.rounds_ext",
+    "target": "round_18"
+  },
+  "round_id": "round_18",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:29Z",
+  "status": "completed",
+  "title": "Implement the leading method in two languages and compare outputs",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

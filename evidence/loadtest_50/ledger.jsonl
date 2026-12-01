@@ -1,0 +1,2 @@
+{"at": "2026-12-01T09:22:18Z", "event": "round_begin", "round_id": "round_01", "title": "Validate the invented benchmark, scorer and reference outputs"}
+{"event": "round_end", "metrics_hash": "2c523bc29fd86cdcb0af171eb5857079e1cff3ea4e6f236ae379ee2c7602eced", "round_id": "round_01", "status": "completed"}

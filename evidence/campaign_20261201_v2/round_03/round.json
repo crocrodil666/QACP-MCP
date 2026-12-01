@@ -1,0 +1,101 @@
+{
+  "artifacts": [
+    {
+      "bytes": 633,
+      "path": "round_03/matrix_encoding.json",
+      "sha256": "3338b2d7d19a8c1546567781fb1e8680ed3a7e4998f5ff03efe35a4ba0084924"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_03",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:19Z",
+  "metrics": {
+    "agents": 12,
+    "boundary_1": {
+      "applied": 3,
+      "rejected": 0,
+      "rule_version": 3
+    },
+    "boundary_2": {
+      "applied": 1,
+      "rejected": 0,
+      "rule_version": 3
+    },
+    "bytes": 96,
+    "cells": 8,
+    "collisions_after": 0.0,
+    "collisions_before": 0.0,
+    "command": "python -m app.campaign.runner --rounds round_03",
+    "digest_after": "ffa8b08295133c34d5140a398cb9d7398fd794ea312de45e3aa95f2ed7324086",
+    "exit_status": 0,
+    "matrix_changed": true,
+    "matrix_sha256": "7ff29537467cd2c4fa727072f52c7ac37e09660af5e899ae33e333066bb5b5a3",
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "rule_count": 3,
+    "runner_wall_s": 0.051,
+    "stack_key": "76cc9a71730f17f2",
+    "transformed_sha256": "ffa8b08295133c34d5140a398cb9d7398fd794ea312de45e3aa95f2ed7324086",
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "8a13945e23019a971182e694c884ba14fba940a6caf30575593db6d8a8515ccb",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "agents": 12,
+      "seed": 31001,
+      "stack": [
+        {
+          "kind": "xor_prev_row",
+          "params": {
+            "offset": 1
+          }
+        },
+        {
+          "kind": "affine",
+          "params": {
+            "a": 1,
+            "c": 0
+          }
+        },
+        {
+          "kind": "permute",
+          "params": {
+            "perm": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ]
+    },
+    "expect_hash": "3374d69410eb393b9215fac74ff87e33712d58830c7fd5c0918a4490aea0754c",
+    "module": "app.campaign.rounds",
+    "target": "round_03"
+  },
+  "round_id": "round_03",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:19Z",
+  "status": "completed",
+  "title": "Encode agents as bytes and transform their shared matrix",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

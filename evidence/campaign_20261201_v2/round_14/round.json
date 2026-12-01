@@ -1,0 +1,194 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1807,
+      "path": "round_14/invention_comparison.json",
+      "sha256": "e548a939a3c4d676e00e0df8e8c8b599e77325689092d59e7ae82d7552eecc9e"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_14",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:20Z",
+  "metrics": {
+    "best_collaborative": {
+      "arm": "fused_union",
+      "error": 0.334569036
+    },
+    "best_independent": {
+      "arm": "pool_a",
+      "error": 0.341901552
+    },
+    "budget": {
+      "cases": 48,
+      "model_calls_per_arm": 2,
+      "note": "both arms got the same number of model calls and cases"
+    },
+    "collaboration_better": true,
+    "collaborative": {
+      "fused_union": {
+        "collision_rate": 0.0,
+        "exact_row_fraction": 0.0,
+        "mean_byte_error": 0.334569036,
+        "ok": true,
+        "rows": 48,
+        "scored_rows": 48,
+        "stack_key": "0b9216fa418b1f6a",
+        "stack_kinds": [
+          "xor_prev_row",
+          "affine",
+          "permute",
+          "nibble_swap",
+          "rotl",
+          "affine",
+          "permute"
+        ]
+      },
+      "fused_vote": {
+        "collision_rate": 0.0,
+        "exact_row_fraction": 0.0,
+        "mean_byte_error": 0.34222835,
+        "ok": true,
+        "rows": 48,
+        "scored_rows": 48,
+        "stack_key": "4f53cda18c2baa0c",
+        "stack_kinds": []
+      }
+    },
+    "command": "python -m app.campaign.runner --rounds round_14",
+    "dev_input_hash": "d2288d55b5cb0b0c",
+    "distinct_proposals": 2,
+    "exit_status": 0,
+    "independent": {
+      "pool_a": {
+        "collision_rate": 0.0,
+        "exact_row_fraction": 0.0,
+        "mean_byte_error": 0.341901552,
+        "ok": true,
+        "rows": 48,
+        "scored_rows": 48,
+        "stack_key": "76cc9a71730f17f2",
+        "stack_kinds": [
+          "xor_prev_row",
+          "affine",
+          "permute"
+        ]
+      },
+      "pool_b": {
+        "collision_rate": 0.0,
+        "exact_row_fraction": 0.0,
+        "mean_byte_error": 0.342279412,
+        "ok": true,
+        "rows": 48,
+        "scored_rows": 48,
+        "stack_key": "dd940fb9a66a9b4c",
+        "stack_kinds": [
+          "nibble_swap",
+          "rotl",
+          "affine",
+          "permute"
+        ]
+      }
+    },
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "runner_wall_s": 0.055,
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "3fb2d51515a6af104692111ffc89834e4d18d106e261f08660400bb11c3bd191",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "dev_seed": 20260101,
+      "model_calls_per_arm": 2,
+      "pools": {
+        "pool_a": [
+          {
+            "kind": "xor_prev_row",
+            "params": {
+              "offset": 1
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 1,
+              "c": 0
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        ],
+        "pool_b": [
+          {
+            "kind": "nibble_swap",
+            "params": {}
+          },
+          {
+            "kind": "rotl",
+            "params": {
+              "k": 3
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 137,
+              "c": 51
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                3,
+                0,
+                5,
+                2,
+                7,
+                4,
+                1,
+                6
+              ]
+            }
+          }
+        ]
+      },
+      "rows": 48
+    },
+    "expect_hash": "d66df81ef0e37805afd7c885b72e986c6433207ab7213aa5df4f6816889de8a1",
+    "module": "app.campaign.rounds_ext",
+    "target": "round_14"
+  },
+  "round_id": "round_14",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:20Z",
+  "status": "completed",
+  "title": "Compare collaborative and independent invention under equal budgets",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

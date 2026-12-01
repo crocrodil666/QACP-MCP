@@ -1,0 +1,13 @@
+{
+  "agents": 24,
+  "dense_ops": 96,
+  "dense_sha256": "9dfc594a2563acff6112e45d5cc6eb293e951895e1f41a96872d59a6160c316c",
+  "op_ratio": 0.25,
+  "rules": 4,
+  "sparse_matches_dense_on_kept_rows": true,
+  "sparse_modulus": 4,
+  "sparse_ops": 24,
+  "sparse_rows": 6,
+  "sparse_sha256": "59d93643e812045e2581b30bfdea38602938d4070be32456febea2de36598dd1",
+  "untouched_rows_unchanged": true
+}

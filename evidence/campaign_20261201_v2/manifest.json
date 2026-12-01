@@ -1,0 +1,2991 @@
+{
+  "campaign_id": "campaign_20261201_v2",
+  "created_at": "2026-12-01T09:20:14Z",
+  "manifest_sha256": "727b3084eb81788312caade0db0970df3c96fe59969119a992a40cdb32a8f3d9",
+  "meta": {
+    "campaign_id": "campaign_20261201_v2",
+    "created_at": "2026-12-01T09:20:14Z",
+    "environment": {
+      "cwd": "C:\\Users\\KATHY\\.cline\\data\\workspaces\\chat\\qacp-mcp",
+      "git_revision": "fd245fbd48446e1223bfa93bd7e80a028195392b",
+      "node": "C:\\Program Files\\nodejs\\node.EXE",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "python": "3.11.9"
+    },
+    "model_probe": {
+      "base_url": "https://ollama.com",
+      "both_ok": true,
+      "configured": true,
+      "models": {
+        "A": {
+          "answer": "Four",
+          "error": "",
+          "eval_count": 29,
+          "model": "deepseek-v4.1-flash:cloud",
+          "ok": true,
+          "prompt_sha256": "f33fd7b42ec088cd6fd5968196eb3d68d8c76df7cf926ef75ac8877dca0b7cdd",
+          "status": 200,
+          "wall_s": 4.449
+        },
+        "B": {
+          "answer": "4",
+          "error": "",
+          "eval_count": 2,
+          "model": "mimo-v2.6-flash",
+          "ok": true,
+          "prompt_sha256": "e12eb9b58ab7f5d8afdf2a17f97e49a4c4c2b8001923e282f1dad99623bd6fa6",
+          "status": 200,
+          "wall_s": 2.038
+        }
+      }
+    },
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "placeholders": [
+      "OLLAMA_BASE_URL",
+      "OLLAMA_API_KEY",
+      "MODEL_A",
+      "MODEL_B"
+    ],
+    "pool_start": 5,
+    "runner": "python -m app.campaign.runner",
+    "seeds": {
+      "dev": 20260101,
+      "fresh": 20260303,
+      "test": 20260202
+    }
+  },
+  "round_hashes": {
+    "round_01": "24f67014af9341089ea520f586adb3fad046c283602fc6cd1afc028106778271",
+    "round_02": "fcfe5b325a789f1314cf4e7242ac56cb75c57519de75078a7f89d1c9df63f2eb",
+    "round_03": "8a13945e23019a971182e694c884ba14fba940a6caf30575593db6d8a8515ccb",
+    "round_04": "380d3249aab528d26653a916c968b256d532346fc2ed0d2328022c75f7d5f07c",
+    "round_05": "d41171032163467509137ce3c99b34ee5658af3344782f29e33ee4f410b427d1",
+    "round_06": "68c7b6a1dce7ab2bc15d33f50fa1b895711ed3d5dffefbdeb99a5d684f3647a2",
+    "round_07": "61005474fcc8df467d5f73925300d48f1e50171a7e6cadb43476888dc3bf9cf3",
+    "round_08": "770ab24f1451d1fc87330aff1a9ce898b09140021c0c20952ddf51c288af252a",
+    "round_09": "5e9eafbdc87fd77f8e16b180d13b8053e419460a9c1c83daea85f36b01590647",
+    "round_10": "0a96835b28197f0232dfd38b0db602d3a93a420a8ccf6e553eab8171370ef61f",
+    "round_11": "c703ac1155567418081d5d90aa7c4732229006ffd31c4969a3d446462c754e25",
+    "round_12": "00f33f3ff0ebf29f2d266ac17363ad45b63c8cb2abc870d77e526b34378ba9d5",
+    "round_13": "842f9355771d99c0250e58edd8dd819d5f6053f175ffe6a5b14fc333ed776844",
+    "round_14": "3fb2d51515a6af104692111ffc89834e4d18d106e261f08660400bb11c3bd191",
+    "round_15": "cf172d41d13d6aebd756ea00091b70fe67a4d413ad8e109ffc6527e0d5d77a88",
+    "round_16": "19836d05fced7e095f010e06c0fed8a47fd9e6abfc3661dc9b097263e11294bb",
+    "round_17": "7589d5bcb0b777686a398839af9db823693cf3c8560663015e5a7dbcb6ecf5a2",
+    "round_18": "2dae6236c9170d44db79c379694a6ee64152078f177119cb274c44f2807e4257",
+    "round_19": "74b073d4a9a57750b4ae09afcc1c3f1fa1c4d7278b7ca5d20d3d399e2010452f",
+    "round_20": "99c5bd0d2a3cbb057fdf86798877527785747b25db47ef8e8efc2cc5a9263ddd"
+  },
+  "rounds": [
+    {
+      "artifacts": [
+        {
+          "bytes": 1201,
+          "path": "round_01/benchmark_validation.json",
+          "sha256": "af741ab2908fffec3a763fc778d95d9716f7a372f3d5e9eaf5818e041148f50f"
+        },
+        {
+          "bytes": 2535,
+          "path": "round_01/round.json",
+          "sha256": "943c1e6aee60d61b2ac0bdaf7280c7536340f2c614ad28cd858ba00f065282f6"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_01",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:14Z",
+      "metrics": {
+        "all_checks_pass": true,
+        "benchmark": "SIGMA-8",
+        "checks": {
+          "blind_affine_is_worse_than_truth": true,
+          "collision_rate_in_unit_interval": true,
+          "hidden_is_not_a_single_affine_map": true,
+          "identity_is_worse_than_truth": true,
+          "pinned_cases_are_reproducible": true,
+          "scorer_is_bounded": true,
+          "truth_scores_zero": true
+        },
+        "command": "python -m app.campaign.runner --rounds round_01",
+        "exit_status": 0,
+        "hidden_stack_kinds": [
+          "sub_table",
+          "xor_prev_row",
+          "rotl",
+          "affine",
+          "permute",
+          "xor_const"
+        ],
+        "input_hash": "b0ed12a5f57d870a",
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "runner_wall_s": 0.05,
+        "scores": {
+          "blind_affine_reference": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.344623162,
+            "rows": 64,
+            "scored_rows": 64
+          },
+          "identity_baseline": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.346109069,
+            "rows": 64,
+            "scored_rows": 64
+          },
+          "truth": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 1.0,
+            "mean_byte_error": 0.0,
+            "rows": 64,
+            "scored_rows": 64
+          }
+        },
+        "seed": 20260101,
+        "target_hash": "4e000f450d946972",
+        "truth_table_sha256_16": "5b02332b8bb03cfb",
+        "worker_ids": []
+      },
+      "metrics_hash": "24f67014af9341089ea520f586adb3fad046c283602fc6cd1afc028106778271",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "rows": 64,
+          "seed": 20260101
+        },
+        "expect_hash": "9fef71bdfa965f2e774675debb4a0b1fd12b49285424e417d97f92c01a0d9af8",
+        "module": "app.campaign.rounds",
+        "target": "round_01"
+      },
+      "round_id": "round_01",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:14Z",
+      "status": "completed",
+      "title": "Validate the invented benchmark, scorer and reference outputs",
+      "verdict": "pending",
+      "workers": []
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 1502,
+          "path": "round_02/baselines.json",
+          "sha256": "a08e598a8c24265bcf3427cd44f799abb392a1a5c6b4b00a58ba623f207a228e"
+        },
+        {
+          "bytes": 4309,
+          "path": "round_02/round.json",
+          "sha256": "aefabde52b6cd3e79d634fa8a038037546897c31ec549d9976c585b47523c7e7"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_02",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:19Z",
+      "metrics": {
+        "affine_error": 0.336144301,
+        "arms": {
+          "direct_reference_affine": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.336144301,
+            "ok": true,
+            "rows": 64,
+            "scored_rows": 64,
+            "stack_key": "c0129daf0eafbb01",
+            "stack_kinds": [
+              "affine"
+            ]
+          },
+          "fixed_rule_identity": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.335638787,
+            "ok": true,
+            "rows": 64,
+            "scored_rows": 64,
+            "stack_key": "4f53cda18c2baa0c",
+            "stack_kinds": []
+          },
+          "model_a_proposal": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.3265625,
+            "ok": true,
+            "rows": 64,
+            "scored_rows": 64,
+            "stack_key": "76cc9a71730f17f2",
+            "stack_kinds": [
+              "xor_prev_row",
+              "affine",
+              "permute"
+            ]
+          },
+          "model_b_proposal": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.34754136,
+            "ok": true,
+            "rows": 64,
+            "scored_rows": 64,
+            "stack_key": "dd940fb9a66a9b4c",
+            "stack_kinds": [
+              "nibble_swap",
+              "rotl",
+              "affine",
+              "permute"
+            ]
+          }
+        },
+        "best_arm": "model_a_proposal",
+        "best_mean_byte_error": 0.3265625,
+        "command": "python -m app.campaign.runner --rounds round_02",
+        "dev_input_hash": "b0ed12a5f57d870a",
+        "exit_status": 0,
+        "identity_error": 0.335638787,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "runner_wall_s": 4.416,
+        "test_input_hash": "fe60fc8368393588",
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "fcfe5b325a789f1314cf4e7242ac56cb75c57519de75078a7f89d1c9df63f2eb",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "candidates": {
+            "model_a_proposal": [
+              {
+                "kind": "xor_prev_row",
+                "params": {
+                  "offset": 1
+                }
+              },
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 1,
+                  "c": 0
+                }
+              },
+              {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ]
+                }
+              }
+            ],
+            "model_b_proposal": [
+              {
+                "kind": "nibble_swap",
+                "params": {}
+              },
+              {
+                "kind": "rotl",
+                "params": {
+                  "k": 3
+                }
+              },
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 137,
+                  "c": 51
+                }
+              },
+              {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    3,
+                    0,
+                    5,
+                    2,
+                    7,
+                    4,
+                    1,
+                    6
+                  ]
+                }
+              }
+            ]
+          },
+          "dev_seed": 20260101,
+          "rows": 64,
+          "test_seed": 20260202
+        },
+        "expect_hash": "8704568526e1502cb8c436f8578b989d7d15629c5956eb6642f3a80ec0182900",
+        "module": "app.campaign.rounds",
+        "target": "round_02"
+      },
+      "round_id": "round_02",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:14Z",
+      "status": "completed",
+      "title": "Measure the fixed-rule and direct reference baselines",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 633,
+          "path": "round_03/matrix_encoding.json",
+          "sha256": "3338b2d7d19a8c1546567781fb1e8680ed3a7e4998f5ff03efe35a4ba0084924"
+        },
+        {
+          "bytes": 2539,
+          "path": "round_03/round.json",
+          "sha256": "49008d134783e4d627f71bdc0fdeaf15a70c3d0215e4350dd658ce95154f81c7"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_03",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:19Z",
+      "metrics": {
+        "agents": 12,
+        "boundary_1": {
+          "applied": 3,
+          "rejected": 0,
+          "rule_version": 3
+        },
+        "boundary_2": {
+          "applied": 1,
+          "rejected": 0,
+          "rule_version": 3
+        },
+        "bytes": 96,
+        "cells": 8,
+        "collisions_after": 0.0,
+        "collisions_before": 0.0,
+        "command": "python -m app.campaign.runner --rounds round_03",
+        "digest_after": "ffa8b08295133c34d5140a398cb9d7398fd794ea312de45e3aa95f2ed7324086",
+        "exit_status": 0,
+        "matrix_changed": true,
+        "matrix_sha256": "7ff29537467cd2c4fa727072f52c7ac37e09660af5e899ae33e333066bb5b5a3",
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "rule_count": 3,
+        "runner_wall_s": 0.051,
+        "stack_key": "76cc9a71730f17f2",
+        "transformed_sha256": "ffa8b08295133c34d5140a398cb9d7398fd794ea312de45e3aa95f2ed7324086",
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "8a13945e23019a971182e694c884ba14fba940a6caf30575593db6d8a8515ccb",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "agents": 12,
+          "seed": 31001,
+          "stack": [
+            {
+              "kind": "xor_prev_row",
+              "params": {
+                "offset": 1
+              }
+            },
+            {
+              "kind": "affine",
+              "params": {
+                "a": 1,
+                "c": 0
+              }
+            },
+            {
+              "kind": "permute",
+              "params": {
+                "perm": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        "expect_hash": "3374d69410eb393b9215fac74ff87e33712d58830c7fd5c0918a4490aea0754c",
+        "module": "app.campaign.rounds",
+        "target": "round_03"
+      },
+      "round_id": "round_03",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:19Z",
+      "status": "completed",
+      "title": "Encode agents as bytes and transform their shared matrix",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 400,
+          "path": "round_04/dense_vs_sparse.json",
+          "sha256": "b47d4001db13fd382bfec74679e5d518df7d6c61cc336c0c138a3e76dc0be231"
+        },
+        {
+          "bytes": 2374,
+          "path": "round_04/round.json",
+          "sha256": "ef25a4c106dfa90fe509eb499c6cb2a1eb4f472090605527d5bd8148089c0fcc"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_04",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:19Z",
+      "metrics": {
+        "agents": 24,
+        "command": "python -m app.campaign.runner --rounds round_04",
+        "dense_ops": 96,
+        "dense_sha256": "9dfc594a2563acff6112e45d5cc6eb293e951895e1f41a96872d59a6160c316c",
+        "exit_status": 0,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "op_ratio": 0.25,
+        "rules": 4,
+        "runner_wall_s": 0.051,
+        "sparse_matches_dense_on_kept_rows": true,
+        "sparse_modulus": 4,
+        "sparse_ops": 24,
+        "sparse_rows": 6,
+        "sparse_sha256": "59d93643e812045e2581b30bfdea38602938d4070be32456febea2de36598dd1",
+        "untouched_rows_unchanged": true,
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "380d3249aab528d26653a916c968b256d532346fc2ed0d2328022c75f7d5f07c",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "agents": 24,
+          "seed": 41001,
+          "sparse_mod": 4,
+          "stack": [
+            {
+              "kind": "nibble_swap",
+              "params": {}
+            },
+            {
+              "kind": "rotl",
+              "params": {
+                "k": 3
+              }
+            },
+            {
+              "kind": "affine",
+              "params": {
+                "a": 137,
+                "c": 51
+              }
+            },
+            {
+              "kind": "permute",
+              "params": {
+                "perm": [
+                  3,
+                  0,
+                  5,
+                  2,
+                  7,
+                  4,
+                  1,
+                  6
+                ]
+              }
+            }
+          ]
+        },
+        "expect_hash": "36d525d488a766c07d12c0b23b8585be9a3c343233c059dc0df5c3b325e0d7d3",
+        "module": "app.campaign.rounds",
+        "target": "round_04"
+      },
+      "round_id": "round_04",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:19Z",
+      "status": "completed",
+      "title": "Compare dense and sparse agent-matrix computation",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 476,
+          "path": "round_05/traversal_orders.json",
+          "sha256": "78799ab76f25db2c589e531a353cfa0ad399e5010b167ee1c9b9ad07c6772cce"
+        },
+        {
+          "bytes": 2392,
+          "path": "round_05/round.json",
+          "sha256": "2523a11d000d9766ac913951b65ebc68b9579d9b418d132d92d1c590a1bcba4d"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_05",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:19Z",
+      "metrics": {
+        "agents": 16,
+        "all_orders_agree": true,
+        "block_rows": 4,
+        "blocked_ops": 4,
+        "column_wise_ops": 8,
+        "command": "python -m app.campaign.runner --rounds round_05",
+        "digests": {
+          "blocked": "dc76f5c4c068d799f85590a1441ad8120c52d1d285b5506c11541e5141265b00",
+          "column_wise": "dc76f5c4c068d799f85590a1441ad8120c52d1d285b5506c11541e5141265b00",
+          "row_wise": "dc76f5c4c068d799f85590a1441ad8120c52d1d285b5506c11541e5141265b00"
+        },
+        "exit_status": 0,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "per_byte_rules": 1,
+        "row_wise_ops": 16,
+        "runner_wall_s": 0.017,
+        "stack_key": "1f08e51ef9e8fd24",
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "d41171032163467509137ce3c99b34ee5658af3344782f29e33ee4f410b427d1",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "agents": 16,
+          "block_rows": 4,
+          "seed": 51001,
+          "stack": [
+            {
+              "kind": "xor_prev_row",
+              "params": {
+                "offset": 1
+              }
+            },
+            {
+              "kind": "affine",
+              "params": {
+                "a": 1,
+                "c": 0
+              }
+            },
+            {
+              "kind": "permute",
+              "params": {
+                "perm": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        "expect_hash": "b735fac7ab3830b49deb6f860b32bac2df3b3b338467d97ea5e1798bbfe42b35",
+        "module": "app.campaign.rounds",
+        "target": "round_05"
+      },
+      "round_id": "round_05",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:19Z",
+      "status": "completed",
+      "title": "Compare row-wise, column-wise and blocked transformations",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 436,
+          "path": "round_06/agent_to_agent.json",
+          "sha256": "a0f3ec3f985006945556b7aef08b5113c51b6f1367c639e434a94ccb688a7e46"
+        },
+        {
+          "bytes": 2652,
+          "path": "round_06/round.json",
+          "sha256": "f3e88b0036b45bf4db341c8547b7c57a0dbfd8bd5f31c65487d720f77fb17807"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_06",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:19Z",
+      "metrics": {
+        "agents": 8,
+        "command": "python -m app.campaign.runner --rounds round_06",
+        "coupled_sha256": "e63857f9477c125171e0eaf12b5502b36c4d0f05baa56022db43f89c452b1ec7",
+        "coupling_changes_result": true,
+        "exit_status": 0,
+        "independent_sha256": "fec72d27b16a96af698d5403340e941fad51f3b74afc400d8375e8593795e60f",
+        "model_stack_key": "dd940fb9a66a9b4c",
+        "model_stack_rules": 4,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "one_byte_edit_reached_neighbour": true,
+        "rows_affected_by_one_byte": 7,
+        "rules": 2,
+        "runner_wall_s": 0.041,
+        "stack_key": "d3e047922282b83c",
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "68c7b6a1dce7ab2bc15d33f50fa1b895711ed3d5dffefbdeb99a5d684f3647a2",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "agents": 8,
+          "model_stack": [
+            {
+              "kind": "nibble_swap",
+              "params": {}
+            },
+            {
+              "kind": "rotl",
+              "params": {
+                "k": 3
+              }
+            },
+            {
+              "kind": "affine",
+              "params": {
+                "a": 137,
+                "c": 51
+              }
+            },
+            {
+              "kind": "permute",
+              "params": {
+                "perm": [
+                  3,
+                  0,
+                  5,
+                  2,
+                  7,
+                  4,
+                  1,
+                  6
+                ]
+              }
+            }
+          ],
+          "seed": 61001,
+          "stack": [
+            {
+              "kind": "xor_prev_row",
+              "params": {
+                "offset": 1
+              }
+            },
+            {
+              "kind": "rotl",
+              "params": {
+                "k": 5
+              }
+            }
+          ]
+        },
+        "expect_hash": "ceb6ce348b8c1386a847cc7cb41b12dbc8ea1de41851eccb12d2df7c38afe731",
+        "module": "app.campaign.rounds",
+        "target": "round_06"
+      },
+      "round_id": "round_06",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:19Z",
+      "status": "completed",
+      "title": "Test agent-to-agent transformations using local state updates",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 539,
+          "path": "round_07/state_fusion.json",
+          "sha256": "dee5eb1a8b53c59b955b364bfc870df6316b7155c4bcd8a729deebc26a73b8b6"
+        },
+        {
+          "bytes": 3504,
+          "path": "round_07/round.json",
+          "sha256": "e552b15b5350712d2c185a7c1a5b49aa48fbe896b0adaaa00be14ad8a520a909"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_07",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:19Z",
+      "metrics": {
+        "agents": 3,
+        "best_individual_error": 0.313184232,
+        "command": "python -m app.campaign.runner --rounds round_07",
+        "dev_input_hash": "d2288d55b5cb0b0c",
+        "exit_status": 0,
+        "fuse_mode": "majority",
+        "fused_error": 0.349857026,
+        "fused_sha256": "bc36575c5e6c6597b3bc93a5c768992d1fceb725247495a0dd4acde69a0aea45",
+        "fusion_beats_best_individual": false,
+        "fusion_equals_best_individual": false,
+        "individual_errors": {
+          "agent_a": 0.341901552,
+          "agent_b": 0.342279412,
+          "agent_local": 0.313184232
+        },
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "note": "fusion of agent matrices against independent workers on the same cases",
+        "runner_wall_s": 0.049,
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "61005474fcc8df467d5f73925300d48f1e50171a7e6cadb43476888dc3bf9cf3",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "dev_seed": 20260101,
+          "mode": "majority",
+          "rows": 48,
+          "stacks": {
+            "agent_a": [
+              {
+                "kind": "xor_prev_row",
+                "params": {
+                  "offset": 1
+                }
+              },
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 1,
+                  "c": 0
+                }
+              },
+              {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ]
+                }
+              }
+            ],
+            "agent_b": [
+              {
+                "kind": "nibble_swap",
+                "params": {}
+              },
+              {
+                "kind": "rotl",
+                "params": {
+                  "k": 3
+                }
+              },
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 137,
+                  "c": 51
+                }
+              },
+              {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    3,
+                    0,
+                    5,
+                    2,
+                    7,
+                    4,
+                    1,
+                    6
+                  ]
+                }
+              }
+            ],
+            "agent_local": [
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 3,
+                  "c": 17
+                }
+              },
+              {
+                "kind": "nibble_swap",
+                "params": {}
+              }
+            ]
+          }
+        },
+        "expect_hash": "fa135fff235084ec64f65c077f7e7b539fc960a76d70785bad308f369e2512d1",
+        "module": "app.campaign.rounds",
+        "target": "round_07"
+      },
+      "round_id": "round_07",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:19Z",
+      "status": "completed",
+      "title": "Fuse agent states and compare with independent workers",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 2532,
+          "path": "round_08/rule_fusion.json",
+          "sha256": "0d32822e1a8082d1b19d21abf50a5607fad8edf8aeac5f85daa95be88dfdb039"
+        },
+        {
+          "bytes": 5423,
+          "path": "round_08/round.json",
+          "sha256": "10f413d4782af38122f09520808ece94f90b9ff94e273fdb9dc345f2f5643a44"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_08",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:19Z",
+      "metrics": {
+        "arms": {
+          "fused_union": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.334569036,
+            "ok": true,
+            "rows": 48,
+            "scored_rows": 48,
+            "stack_key": "0b9216fa418b1f6a",
+            "stack_kinds": [
+              "xor_prev_row",
+              "affine",
+              "permute",
+              "nibble_swap",
+              "rotl",
+              "affine",
+              "permute"
+            ]
+          },
+          "fused_vote": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.34222835,
+            "ok": true,
+            "rows": 48,
+            "scored_rows": 48,
+            "stack_key": "4f53cda18c2baa0c",
+            "stack_kinds": []
+          },
+          "pool_a": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.341901552,
+            "ok": true,
+            "rows": 48,
+            "scored_rows": 48,
+            "stack_key": "76cc9a71730f17f2",
+            "stack_kinds": [
+              "xor_prev_row",
+              "affine",
+              "permute"
+            ]
+          },
+          "pool_b": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.342279412,
+            "ok": true,
+            "rows": 48,
+            "scored_rows": 48,
+            "stack_key": "dd940fb9a66a9b4c",
+            "stack_kinds": [
+              "nibble_swap",
+              "rotl",
+              "affine",
+              "permute"
+            ]
+          }
+        },
+        "best_arm": "fused_union",
+        "best_error": 0.334569036,
+        "command": "python -m app.campaign.runner --rounds round_08",
+        "dev_input_hash": "d2288d55b5cb0b0c",
+        "exit_status": 0,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "rejections": [
+          0,
+          0
+        ],
+        "runner_wall_s": 0.057,
+        "union_key": "0b9216fa418b1f6a",
+        "union_rules": 7,
+        "union_stack": [
+          {
+            "kind": "xor_prev_row",
+            "params": {
+              "offset": 1
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 1,
+              "c": 0
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          {
+            "kind": "nibble_swap",
+            "params": {}
+          },
+          {
+            "kind": "rotl",
+            "params": {
+              "k": 3
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 137,
+              "c": 51
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                3,
+                0,
+                5,
+                2,
+                7,
+                4,
+                1,
+                6
+              ]
+            }
+          }
+        ],
+        "vote_key": "4f53cda18c2baa0c",
+        "vote_rules": 0,
+        "vote_stack": [],
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "770ab24f1451d1fc87330aff1a9ce898b09140021c0c20952ddf51c288af252a",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "dev_seed": 20260101,
+          "pools": {
+            "pool_a": [
+              {
+                "kind": "xor_prev_row",
+                "params": {
+                  "offset": 1
+                }
+              },
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 1,
+                  "c": 0
+                }
+              },
+              {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ]
+                }
+              }
+            ],
+            "pool_b": [
+              {
+                "kind": "nibble_swap",
+                "params": {}
+              },
+              {
+                "kind": "rotl",
+                "params": {
+                  "k": 3
+                }
+              },
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 137,
+                  "c": 51
+                }
+              },
+              {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    3,
+                    0,
+                    5,
+                    2,
+                    7,
+                    4,
+                    1,
+                    6
+                  ]
+                }
+              }
+            ]
+          },
+          "rows": 48
+        },
+        "expect_hash": "e13fb94e2f362291e0e9e20d0780dec51eaa037556147ca2c83b0dc3561a085d",
+        "module": "app.campaign.rounds",
+        "target": "round_08"
+      },
+      "round_id": "round_08",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:19Z",
+      "status": "completed",
+      "title": "Fuse rules proposed by the two model pools",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 707,
+          "path": "round_09/constrained_mutation.json",
+          "sha256": "dc63d067049b58702a9f2de78e6c2dfe1ca20b947d7a8829f5067e179fef3bfa"
+        },
+        {
+          "bytes": 2651,
+          "path": "round_09/round.json",
+          "sha256": "6001214f3e30e845f49b9b700447172fa3bb130abd55de82446b7dd89a62563b"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_09",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:20Z",
+      "metrics": {
+        "base_score": 0.341901552,
+        "command": "python -m app.campaign.runner --rounds round_09",
+        "dev_input_hash": "d2288d55b5cb0b0c",
+        "exit_status": 0,
+        "improved": true,
+        "improved_key": "0d873fd8892cadef",
+        "improved_score": 0.323784722,
+        "improved_stack": [
+          {
+            "kind": "xor_prev_row",
+            "params": {
+              "offset": 1
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 3,
+              "c": 0
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                0,
+                1,
+                3,
+                2,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        ],
+        "max_rules": 6,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "mutations_accepted": 2,
+        "mutations_rejected": 0,
+        "runner_wall_s": 0.091,
+        "search_is_bounded": true,
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "5e9eafbdc87fd77f8e16b180d13b8053e419460a9c1c83daea85f36b01590647",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "base": [
+            {
+              "kind": "xor_prev_row",
+              "params": {
+                "offset": 1
+              }
+            },
+            {
+              "kind": "affine",
+              "params": {
+                "a": 1,
+                "c": 0
+              }
+            },
+            {
+              "kind": "permute",
+              "params": {
+                "perm": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              }
+            }
+          ],
+          "dev_seed": 20260101,
+          "rows": 48
+        },
+        "expect_hash": "ff6f7b505c186c8877b3769c241bdd1f090e87024caaed84118b435b413de69a",
+        "module": "app.campaign.rounds",
+        "target": "round_09"
+      },
+      "round_id": "round_09",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:19Z",
+      "status": "completed",
+      "title": "Test constrained mutation of transformation rules",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 994,
+          "path": "round_10/reversibility.json",
+          "sha256": "68bc628dd5ddfb5df080aabaa02cff0c73bfbae76636a2ef43745875931254a8"
+        },
+        {
+          "bytes": 3021,
+          "path": "round_10/round.json",
+          "sha256": "2e38fa432ba1a8824fa730d1d8df0871d6f13411b50d33814ebb582e12b01b5f"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_10",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:20Z",
+      "metrics": {
+        "agents": 16,
+        "all_round_trips_ok": true,
+        "candidate_round_trip_ok": true,
+        "candidate_stack": {
+          "digest_before": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+          "digest_forward": "f1e29ebc7cab0dd355273ecb43e175c510106b39463d43553d22bdad7aea29eb",
+          "digest_restored": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+          "round_trip_ok": true,
+          "rules": [
+            "nibble_swap",
+            "rotl",
+            "affine",
+            "permute"
+          ]
+        },
+        "command": "python -m app.campaign.runner --rounds round_10",
+        "exit_status": 0,
+        "hidden_stack": {
+          "digest_before": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+          "digest_forward": "20fe05792bd17e80aff13debfc22f7c31dd8e6eb66a067c1285b11710785fe67",
+          "digest_restored": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+          "round_trip_ok": true,
+          "rules": [
+            "sub_table",
+            "xor_prev_row",
+            "rotl",
+            "affine",
+            "permute",
+            "xor_const"
+          ]
+        },
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "runner_wall_s": 0.053,
+        "seed": 101001,
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "0a96835b28197f0232dfd38b0db602d3a93a420a8ccf6e553eab8171370ef61f",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "agents": 16,
+          "case_seed": 20260101,
+          "seed": 101001,
+          "stack": [
+            {
+              "kind": "nibble_swap",
+              "params": {}
+            },
+            {
+              "kind": "rotl",
+              "params": {
+                "k": 3
+              }
+            },
+            {
+              "kind": "affine",
+              "params": {
+                "a": 137,
+                "c": 51
+              }
+            },
+            {
+              "kind": "permute",
+              "params": {
+                "perm": [
+                  3,
+                  0,
+                  5,
+                  2,
+                  7,
+                  4,
+                  1,
+                  6
+                ]
+              }
+            }
+          ]
+        },
+        "expect_hash": "ba5da63c665b23c415a1fc2d06cc8871df1b604741fddde8bc382d6f0680b910",
+        "module": "app.campaign.rounds",
+        "target": "round_10"
+      },
+      "round_id": "round_10",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:20Z",
+      "status": "completed",
+      "title": "Test reversible computation with forward and inverse checks",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 396,
+          "path": "round_11/typed_interpreter.json",
+          "sha256": "bf7561d9894673f3b6244a07dc75c78ec773c7b61c0c22ce8e7d1ee5c937e73d"
+        },
+        {
+          "bytes": 3504,
+          "path": "round_11/round.json",
+          "sha256": "e2dda3768c8dd0baf4dcb9d3b8ee64d6e79fe9f96e5f78ac04dc0f097270bc7f"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_11",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:20Z",
+      "metrics": {
+        "applied": 7,
+        "command": "python -m app.campaign.runner --rounds round_11",
+        "deterministic_across_runs": true,
+        "digest": "b50858bf88b769f58c0fae05dce843936f159df34958f9823e840da5349b79c4",
+        "exit_status": 0,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "op_kinds": [
+          "noop",
+          "rule.commit",
+          "state.apply_stack",
+          "state.permute_rows",
+          "state.set_byte"
+        ],
+        "ops": 8,
+        "rejected": 1,
+        "rule_version": 3,
+        "runner_wall_s": 0.045,
+        "seed": 111001,
+        "single_interpreter_covers_state_and_rules": true,
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "c703ac1155567418081d5d90aa7c4732229006ffd31c4969a3d446462c754e25",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "agents": 8,
+          "program": [
+            {
+              "author": "pool_a",
+              "op": "rule.commit",
+              "rule": {
+                "kind": "xor_prev_row",
+                "params": {
+                  "offset": 1
+                }
+              }
+            },
+            {
+              "author": "pool_a",
+              "op": "rule.commit",
+              "rule": {
+                "kind": "affine",
+                "params": {
+                  "a": 1,
+                  "c": 0
+                }
+              }
+            },
+            {
+              "author": "pool_a",
+              "op": "rule.commit",
+              "rule": {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ]
+                }
+              }
+            },
+            {
+              "op": "state.apply_stack",
+              "rule_ids": [
+                "rule_0001",
+                "rule_0002",
+                "rule_0003"
+              ]
+            },
+            {
+              "cell": 3,
+              "op": "state.set_byte",
+              "row": 0,
+              "value": 77
+            },
+            {
+              "op": "state.permute_rows",
+              "order": [
+                3,
+                2,
+                1,
+                0,
+                7,
+                6,
+                5,
+                4
+              ]
+            },
+            {
+              "author": "pool_a",
+              "note": "deliberately invalid: even multiplier",
+              "op": "rule.commit",
+              "rule": {
+                "kind": "affine",
+                "params": {
+                  "a": 4,
+                  "c": 1
+                }
+              }
+            },
+            {
+              "op": "noop"
+            }
+          ],
+          "seed": 111001
+        },
+        "expect_hash": "3044645a5b89ca6872f0ad844bdff84867bfb05792c464e0e3effcd169b4b46d",
+        "module": "app.campaign.rounds_ext",
+        "target": "round_11"
+      },
+      "round_id": "round_11",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:20Z",
+      "status": "completed",
+      "title": "Run agent state and rule edits through one typed interpreter",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 1149,
+          "path": "round_12/live_self_coding.json",
+          "sha256": "e02879180277946a20c658140cb528e05caba3a7a526c0c7aed8b04755186fbb"
+        },
+        {
+          "bytes": 3694,
+          "path": "round_12/round.json",
+          "sha256": "0f6d99994bbd274ca3d319908fdca36358bf45e35d3dfd7f8f96951ffc0c6221"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_12",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:20Z",
+      "metrics": {
+        "boundaries": [
+          {
+            "applied": 4,
+            "digest": "3fa7d389cca87e4a",
+            "queued": 0,
+            "rule_version": 4,
+            "step": 1
+          },
+          {
+            "applied": 0,
+            "digest": "3fa7d389cca87e4a",
+            "queued": 0,
+            "rule_version": 4,
+            "step": 2
+          },
+          {
+            "applied": 2,
+            "digest": "733083d65c492600",
+            "queued": 2,
+            "rule_version": 5,
+            "step": 3
+          },
+          {
+            "applied": 0,
+            "digest": "733083d65c492600",
+            "queued": 0,
+            "rule_version": 5,
+            "step": 4
+          },
+          {
+            "applied": 0,
+            "digest": "733083d65c492600",
+            "queued": 0,
+            "rule_version": 5,
+            "step": 5
+          },
+          {
+            "applied": 0,
+            "digest": "733083d65c492600",
+            "queued": 0,
+            "rule_version": 5,
+            "step": 6
+          }
+        ],
+        "command": "python -m app.campaign.runner --rounds round_12",
+        "digest_changed_after_patch": true,
+        "exit_status": 0,
+        "final_digest": "733083d65c492600e3715c21554ba6b6374b9e29f588ac7cf3b9db684fef6d27",
+        "final_rule_version": 5,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "patch_applied_at_deterministic_boundary": true,
+        "patch_ops": 2,
+        "patch_queued_at": 3,
+        "rejected_ops": 0,
+        "runner_wall_s": 0.033,
+        "seed": 121001,
+        "steps": 6,
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "00f33f3ff0ebf29f2d266ac17363ad45b63c8cb2abc870d77e526b34378ba9d5",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "agents": 8,
+          "base": [
+            {
+              "kind": "nibble_swap",
+              "params": {}
+            },
+            {
+              "kind": "rotl",
+              "params": {
+                "k": 3
+              }
+            },
+            {
+              "kind": "affine",
+              "params": {
+                "a": 137,
+                "c": 51
+              }
+            },
+            {
+              "kind": "permute",
+              "params": {
+                "perm": [
+                  3,
+                  0,
+                  5,
+                  2,
+                  7,
+                  4,
+                  1,
+                  6
+                ]
+              }
+            }
+          ],
+          "patch": [
+            {
+              "author": "self_coding",
+              "op": "rule.commit",
+              "rule": {
+                "kind": "rotl",
+                "params": {
+                  "k": 2
+                }
+              }
+            },
+            {
+              "op": "state.apply_stack",
+              "rule_ids": [
+                "rule_0001",
+                "rule_0002",
+                "rule_0003",
+                "rule_0004"
+              ]
+            }
+          ],
+          "patch_boundary": 3,
+          "seed": 121001,
+          "steps": 6
+        },
+        "expect_hash": "00643b40632e0d6706ecff4672f065530e4cf1196fef10082fb86166febd7b3b",
+        "module": "app.campaign.rounds_ext",
+        "target": "round_12"
+      },
+      "round_id": "round_12",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:20Z",
+      "status": "completed",
+      "title": "Apply validated self-coding patches during a running experiment",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 484,
+          "path": "round_13/cybernetic_feedback.json",
+          "sha256": "de36b9037155359689d3ab6097ea9dd35abec79c629ed490c9ec204208528450"
+        },
+        {
+          "bytes": 3834,
+          "path": "round_13/round.json",
+          "sha256": "818d5e16155c9b3e02c31a54db86cbc241f61cbe667e491a24df30bbac125ba0"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_13",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:20Z",
+      "metrics": {
+        "command": "python -m app.campaign.runner --rounds round_13",
+        "dev_input_hash": "d2288d55b5cb0b0c",
+        "error_monotone_nonincreasing": true,
+        "exit_status": 0,
+        "feedback_is_measured_error": true,
+        "gain": 0.5,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "runner_wall_s": 0.061,
+        "steps_run": 2,
+        "trajectory": [
+          {
+            "chosen": "pool_a",
+            "control_signal": 0.170951,
+            "error": 0.341901552,
+            "step": 0
+          },
+          {
+            "chosen": "pool_a",
+            "control_signal": 0.170951,
+            "error": 0.341901552,
+            "step": 1
+          }
+        ],
+        "winner": "pool_a",
+        "winner_error": 0.341901552,
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "842f9355771d99c0250e58edd8dd819d5f6053f175ffe6a5b14fc333ed776844",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "candidates": {
+            "pool_a": [
+              {
+                "kind": "xor_prev_row",
+                "params": {
+                  "offset": 1
+                }
+              },
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 1,
+                  "c": 0
+                }
+              },
+              {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ]
+                }
+              }
+            ],
+            "pool_a_mutated": [
+              {
+                "kind": "xor_prev_row",
+                "params": {
+                  "offset": 1
+                }
+              },
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 1,
+                  "c": 0
+                }
+              },
+              {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ]
+                }
+              }
+            ],
+            "pool_b": [
+              {
+                "kind": "nibble_swap",
+                "params": {}
+              },
+              {
+                "kind": "rotl",
+                "params": {
+                  "k": 3
+                }
+              },
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 137,
+                  "c": 51
+                }
+              },
+              {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    3,
+                    0,
+                    5,
+                    2,
+                    7,
+                    4,
+                    1,
+                    6
+                  ]
+                }
+              }
+            ]
+          },
+          "dev_seed": 20260101,
+          "gain": 0.5,
+          "rows": 48,
+          "steps": 4
+        },
+        "expect_hash": "60e9dd16efa445066c8f6d3d67128d1b03a211b3916b85cf41e842a4b7629d58",
+        "module": "app.campaign.rounds_ext",
+        "target": "round_13"
+      },
+      "round_id": "round_13",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:20Z",
+      "status": "completed",
+      "title": "Test feedback-driven rule selection on development cases",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 1807,
+          "path": "round_14/invention_comparison.json",
+          "sha256": "e548a939a3c4d676e00e0df8e8c8b599e77325689092d59e7ae82d7552eecc9e"
+        },
+        {
+          "bytes": 4657,
+          "path": "round_14/round.json",
+          "sha256": "f19d88a5c5618ef2a824533167de2d3db6e4e522d6f65da5986d4c2a6d89d7db"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_14",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:20Z",
+      "metrics": {
+        "best_collaborative": {
+          "arm": "fused_union",
+          "error": 0.334569036
+        },
+        "best_independent": {
+          "arm": "pool_a",
+          "error": 0.341901552
+        },
+        "budget": {
+          "cases": 48,
+          "model_calls_per_arm": 2,
+          "note": "both arms got the same number of model calls and cases"
+        },
+        "collaboration_better": true,
+        "collaborative": {
+          "fused_union": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.334569036,
+            "ok": true,
+            "rows": 48,
+            "scored_rows": 48,
+            "stack_key": "0b9216fa418b1f6a",
+            "stack_kinds": [
+              "xor_prev_row",
+              "affine",
+              "permute",
+              "nibble_swap",
+              "rotl",
+              "affine",
+              "permute"
+            ]
+          },
+          "fused_vote": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.34222835,
+            "ok": true,
+            "rows": 48,
+            "scored_rows": 48,
+            "stack_key": "4f53cda18c2baa0c",
+            "stack_kinds": []
+          }
+        },
+        "command": "python -m app.campaign.runner --rounds round_14",
+        "dev_input_hash": "d2288d55b5cb0b0c",
+        "distinct_proposals": 2,
+        "exit_status": 0,
+        "independent": {
+          "pool_a": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.341901552,
+            "ok": true,
+            "rows": 48,
+            "scored_rows": 48,
+            "stack_key": "76cc9a71730f17f2",
+            "stack_kinds": [
+              "xor_prev_row",
+              "affine",
+              "permute"
+            ]
+          },
+          "pool_b": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.342279412,
+            "ok": true,
+            "rows": 48,
+            "scored_rows": 48,
+            "stack_key": "dd940fb9a66a9b4c",
+            "stack_kinds": [
+              "nibble_swap",
+              "rotl",
+              "affine",
+              "permute"
+            ]
+          }
+        },
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "runner_wall_s": 0.055,
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "3fb2d51515a6af104692111ffc89834e4d18d106e261f08660400bb11c3bd191",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "dev_seed": 20260101,
+          "model_calls_per_arm": 2,
+          "pools": {
+            "pool_a": [
+              {
+                "kind": "xor_prev_row",
+                "params": {
+                  "offset": 1
+                }
+              },
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 1,
+                  "c": 0
+                }
+              },
+              {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ]
+                }
+              }
+            ],
+            "pool_b": [
+              {
+                "kind": "nibble_swap",
+                "params": {}
+              },
+              {
+                "kind": "rotl",
+                "params": {
+                  "k": 3
+                }
+              },
+              {
+                "kind": "affine",
+                "params": {
+                  "a": 137,
+                  "c": 51
+                }
+              },
+              {
+                "kind": "permute",
+                "params": {
+                  "perm": [
+                    3,
+                    0,
+                    5,
+                    2,
+                    7,
+                    4,
+                    1,
+                    6
+                  ]
+                }
+              }
+            ]
+          },
+          "rows": 48
+        },
+        "expect_hash": "d66df81ef0e37805afd7c885b72e986c6433207ab7213aa5df4f6816889de8a1",
+        "module": "app.campaign.rounds_ext",
+        "target": "round_14"
+      },
+      "round_id": "round_14",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:20Z",
+      "status": "completed",
+      "title": "Compare collaborative and independent invention under equal budgets",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 1389,
+          "path": "round_15/batched_vs_sequential.json",
+          "sha256": "4f2a66b8c60381bd9c70fb448dba66e6942198a27072ca1b60a7876d23d93a26"
+        },
+        {
+          "bytes": 4544,
+          "path": "round_15/round.json",
+          "sha256": "a3fa2d47e25c6d036dd7fdc0b46e271ed3be65353f1434d28cd2210270fc3b05"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_15",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:25Z",
+      "metrics": {
+        "batch": 4,
+        "batched_digest": "a5d732ad5d3095a97ba784ffbf595e35bb5f0c420e141aecf42ec1d5499dafe6",
+        "batched_tags": [
+          "1dfa4dfe26b30e27",
+          "4e7be3cfd11d4bf8",
+          "ebeec6cdca4d8a11",
+          "4cae229d0b3918bb",
+          "ca2d84028d0c350a",
+          "e74e4a211ca305d9",
+          "19ba1f39ca187c03",
+          "e3a7f630765c07f5"
+        ],
+        "command": "python -m app.campaign.runner --rounds round_15",
+        "divergence_explained_by_row_coupling": true,
+        "exit_status": 0,
+        "items": 8,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "note": "batching is only equivalent when no rule couples rows, so a coupling rule forces per-item isolation in a batch",
+        "outputs_identical": false,
+        "row_coupling_in_stack": true,
+        "rules": 3,
+        "runner_wall_s": 5.064,
+        "sandbox_any_failure": false,
+        "sandbox_outputs_identical": true,
+        "sandbox_parallel": {
+          "peak_concurrency": 8,
+          "wall_s": 1.028,
+          "workers": 10
+        },
+        "sandbox_sequential": {
+          "peak_concurrency": 1,
+          "wall_s": 3.994
+        },
+        "sandbox_speedup": 3.885,
+        "sandbox_worker_ids": [
+          "hermes-a01",
+          "hermes-a02",
+          "hermes-a03",
+          "hermes-a04",
+          "hermes-a05",
+          "hermes-b01",
+          "hermes-b02",
+          "hermes-b03"
+        ],
+        "sequential_digest": "36c446968862172f19ca4d9b412e2e62e9d8d10b3789cab88b2c20c07770176b",
+        "sequential_tags": [
+          "1dfa4dfe26b30e27",
+          "5381ae31f7ae45df",
+          "b86f68fc3de3cfce",
+          "f4c14a6136dad775",
+          "ca2d84028d0c350a",
+          "2d63ce2391af30d3",
+          "34d9d11a5bb74cd0",
+          "d77e272a2deb4b25"
+        ],
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "cf172d41d13d6aebd756ea00091b70fe67a4d413ad8e109ffc6527e0d5d77a88",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "batch": 4,
+          "items": [
+            [
+              29,
+              250,
+              77,
+              254,
+              38,
+              179,
+              14,
+              39
+            ],
+            [
+              83,
+              129,
+              174,
+              49,
+              247,
+              174,
+              69,
+              223
+            ],
+            [
+              184,
+              111,
+              104,
+              252,
+              61,
+              227,
+              207,
+              206
+            ],
+            [
+              244,
+              193,
+              74,
+              97,
+              54,
+              218,
+              215,
+              117
+            ],
+            [
+              202,
+              45,
+              132,
+              2,
+              141,
+              12,
+              53,
+              10
+            ],
+            [
+              45,
+              99,
+              206,
+              35,
+              145,
+              175,
+              48,
+              211
+            ],
+            [
+              52,
+              217,
+              209,
+              26,
+              91,
+              183,
+              76,
+              208
+            ],
+            [
+              215,
+              126,
+              39,
+              42,
+              45,
+              235,
+              75,
+              37
+            ]
+          ],
+          "stack": [
+            {
+              "kind": "xor_prev_row",
+              "params": {
+                "offset": 1
+              }
+            },
+            {
+              "kind": "affine",
+              "params": {
+                "a": 1,
+                "c": 0
+              }
+            },
+            {
+              "kind": "permute",
+              "params": {
+                "perm": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        "expect_hash": "8f61e1785bf5f7c24f8725c460053f671eceebb03ab186c175bef81eb630f51a",
+        "module": "app.campaign.rounds_ext",
+        "target": "round_15"
+      },
+      "round_id": "round_15",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:20Z",
+      "status": "completed",
+      "title": "Compare batched parallel computation with a sequential control",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 493,
+          "path": "round_16/simulated_entanglement.json",
+          "sha256": "76edae4a7404a9e465f03a4ed73f3e3b4ae714ba70053ef0b95db097dd5106d9"
+        },
+        {
+          "bytes": 1878,
+          "path": "round_16/round.json",
+          "sha256": "dff7110244a3fb985ea5fed9fb276d63127b0fae5211f0e45a9975f3b95a4c21"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_16",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:25Z",
+      "metrics": {
+        "backend": "cirq.Simulator",
+        "classical_control": {
+          "correlated_fraction": 0.273438,
+          "description": "independent fair bits, matched shots and marginals",
+          "expected_by_chance": 0.25
+        },
+        "command": "python -m app.campaign.runner --rounds round_16",
+        "entanglement_advantage_observed": true,
+        "exit_status": 0,
+        "ghz_mass_sampled": 1.0,
+        "kind": "simulation",
+        "leakage": 0.0,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "note": "simulated GHZ state versus a matched classical bit-string control",
+        "qubits": 3,
+        "runner_wall_s": 0.041,
+        "seed": 161001,
+        "shots": 512,
+        "state_fidelity": 0.999999966,
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "19836d05fced7e095f010e06c0fed8a47fd9e6abfc3661dc9b097263e11294bb",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "qubits": 3,
+          "seed": 161001,
+          "shots": 512
+        },
+        "expect_hash": "12caa17a41da74697a3b65161a7dde4e3d928bdb79973e09ebd465663ac41a04",
+        "module": "app.campaign.rounds_ext",
+        "target": "round_16"
+      },
+      "round_id": "round_16",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:25Z",
+      "status": "completed",
+      "title": "Test simulated entanglement with a matched classical control",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 501,
+          "path": "round_17/simulated_teleportation.json",
+          "sha256": "1f2673b5ed9cd9b2dd8212b40164bc96a8e42cb2508c697406740554da8bb117"
+        },
+        {
+          "bytes": 1908,
+          "path": "round_17/round.json",
+          "sha256": "74169988323712c92d9438b20e037149c4a5853642230cdf9276e7fe2a6ac106"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_17",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:29Z",
+      "metrics": {
+        "backend": "cirq.Simulator",
+        "classical_control": {
+          "classical_bits": 1,
+          "fidelity": 0.625,
+          "protocol": "measure in the computational basis and re-prepare"
+        },
+        "command": "python -m app.campaign.runner --rounds round_17",
+        "exit_status": 0,
+        "expected_p_one": 0.25,
+        "kind": "simulation",
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "note": "simulated teleportation fidelity of the reduced receiver state",
+        "output_state_fidelity": 1.000000064,
+        "runner_wall_s": 1.664,
+        "sampled_p_one": 0.263672,
+        "seed": 171001,
+        "shots": 512,
+        "teleportation_beats_classical_control": true,
+        "theta_rad": 1.047197551,
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "7589d5bcb0b777686a398839af9db823693cf3c8560663015e5a7dbcb6ecf5a2",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "seed": 171001,
+          "shots": 512,
+          "theta": 1.0471975511965976
+        },
+        "expect_hash": "f78d5a768f70f10756cdf8f9123f60215dd801514bbbd1ce3089f522ef34652d",
+        "module": "app.campaign.rounds_ext",
+        "target": "round_17"
+      },
+      "round_id": "round_17",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:25Z",
+      "status": "completed",
+      "title": "Test simulated teleportation by measuring receiver-state fidelity",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 615,
+          "path": "round_18/py_worker.py",
+          "sha256": "32abe65286b2dce0d22833c3d7a819fcdcb9a50ed559c761bc09600906384bff"
+        },
+        {
+          "bytes": 1451,
+          "path": "round_18/js_worker.mjs",
+          "sha256": "aa72708defd4ceecded7dbe3c17124341257b8052d9f5b989f6e321728eaaa9b"
+        },
+        {
+          "bytes": 830,
+          "path": "round_18/two_languages.json",
+          "sha256": "e10d78cc53b654d1da7f42ee31d9d376778e0b59ad2206e9db77bad5166c8f05"
+        },
+        {
+          "bytes": 3877,
+          "path": "round_18/round.json",
+          "sha256": "3680235f6bc355c316e4c10ffb2904d3422c630a8e5f6bb92183b6a4381951fa"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_18",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:30Z",
+      "metrics": {
+        "command": "python -m app.campaign.runner --rounds round_18",
+        "exit_status": 0,
+        "items": 4,
+        "languages": [
+          "python",
+          "javascript (node)"
+        ],
+        "languages_agree": true,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "node_available": true,
+        "node_digest": "fb66ce3ce29728fe28bf059c0e3490bdda35d820b4d2a4518f415f78657e12c8",
+        "node_exit": 0,
+        "node_peak_rss_mb": 33.6,
+        "node_policy_violations": [],
+        "node_tags": [
+          "893c1042f2a212b3",
+          "b9f1daa60c6ad662",
+          "3dc0eccd7cd0344b",
+          "da59ee8be1354d6c"
+        ],
+        "node_wall_s": 0.165,
+        "python_digest": "fb66ce3ce29728fe28bf059c0e3490bdda35d820b4d2a4518f415f78657e12c8",
+        "python_exit": 0,
+        "python_peak_rss_mb": 13.0,
+        "python_policy_violations": [],
+        "python_tags": [
+          "893c1042f2a212b3",
+          "b9f1daa60c6ad662",
+          "3dc0eccd7cd0344b",
+          "da59ee8be1354d6c"
+        ],
+        "python_wall_s": 0.383,
+        "rules": 4,
+        "runner_wall_s": 0.683,
+        "stack_key": "dd940fb9a66a9b4c",
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "2dae6236c9170d44db79c379694a6ee64152078f177119cb274c44f2807e4257",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "items": [
+            [
+              3,
+              78,
+              175,
+              76,
+              110,
+              107,
+              1,
+              14
+            ],
+            [
+              156,
+              151,
+              54,
+              173,
+              127,
+              95,
+              239,
+              163
+            ],
+            [
+              203,
+              115,
+              148,
+              116,
+              234,
+              99,
+              176,
+              131
+            ],
+            [
+              236,
+              149,
+              49,
+              95,
+              228,
+              70,
+              98,
+              125
+            ]
+          ],
+          "node_tags": [
+            "893c1042f2a212b3",
+            "b9f1daa60c6ad662",
+            "3dc0eccd7cd0344b",
+            "da59ee8be1354d6c"
+          ],
+          "stack": [
+            {
+              "kind": "nibble_swap",
+              "params": {}
+            },
+            {
+              "kind": "rotl",
+              "params": {
+                "k": 3
+              }
+            },
+            {
+              "kind": "affine",
+              "params": {
+                "a": 137,
+                "c": 51
+              }
+            },
+            {
+              "kind": "permute",
+              "params": {
+                "perm": [
+                  3,
+                  0,
+                  5,
+                  2,
+                  7,
+                  4,
+                  1,
+                  6
+                ]
+              }
+            }
+          ]
+        },
+        "expect_hash": "9b220cc5c2c0c8e664f6e3df620c5cadf7b91bfd8605b83fbfda00c58a26563b",
+        "module": "app.campaign.rounds_ext",
+        "target": "round_18"
+      },
+      "round_id": "round_18",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:29Z",
+      "status": "completed",
+      "title": "Implement the leading method in two languages and compare outputs",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 859,
+          "path": "round_19/ablation.json",
+          "sha256": "28084dcc080f5a2e2ec61e76a4600e5964fc21bb8b0a9dbe6be60d7b526fb6b7"
+        },
+        {
+          "bytes": 2800,
+          "path": "round_19/round.json",
+          "sha256": "3523392c8c34a43ef5ea2aa644a9138aab2e6626f7be5a2fdde54cf007160443"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_19",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:30Z",
+      "metrics": {
+        "ablations": [
+          {
+            "delta": 0.014317811,
+            "error_without": 0.338102533,
+            "feature_helps": true,
+            "removed_index": 0,
+            "removed_kind": "xor_prev_row"
+          },
+          {
+            "delta": 0.001838236,
+            "error_without": 0.325622958,
+            "feature_helps": true,
+            "removed_index": 1,
+            "removed_kind": "affine"
+          },
+          {
+            "delta": 0.00126634,
+            "error_without": 0.325051062,
+            "feature_helps": true,
+            "removed_index": 2,
+            "removed_kind": "permute"
+          }
+        ],
+        "any_feature_helps": true,
+        "command": "python -m app.campaign.runner --rounds round_19",
+        "dev_input_hash": "d2288d55b5cb0b0c",
+        "exit_status": 0,
+        "features_that_matter": [
+          "xor_prev_row",
+          "affine",
+          "permute"
+        ],
+        "full_error": 0.323784722,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "most_important": "xor_prev_row",
+        "note": "a positive delta means removing that rule made the result worse",
+        "rules": 3,
+        "runner_wall_s": 0.031,
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "74b073d4a9a57750b4ae09afcc1c3f1fa1c4d7278b7ca5d20d3d399e2010452f",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "dev_seed": 20260101,
+          "rows": 48,
+          "stack": [
+            {
+              "kind": "xor_prev_row",
+              "params": {
+                "offset": 1
+              }
+            },
+            {
+              "kind": "affine",
+              "params": {
+                "a": 3,
+                "c": 0
+              }
+            },
+            {
+              "kind": "permute",
+              "params": {
+                "perm": [
+                  0,
+                  1,
+                  3,
+                  2,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        "expect_hash": "d818d01372dfa66d33eecc193d7bf7861f5e317771b4d2306c2bc82a80d33b95",
+        "module": "app.campaign.rounds_ext",
+        "target": "round_19"
+      },
+      "round_id": "round_19",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:30Z",
+      "status": "completed",
+      "title": "Remove one feature at a time from the strongest combined design",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 2340,
+          "path": "round_20/frozen_reproduction.json",
+          "sha256": "ff6306a9e89f25481f369772f864e4d7bc1fd47e89b3c497246ae9727b549f89"
+        },
+        {
+          "bytes": 4940,
+          "path": "round_20/round.json",
+          "sha256": "1b07b32301f2164d7e3d780414d20c201e6f9dc8fc27582fdc7d4713b833d6ff"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_20",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:20:30Z",
+      "metrics": {
+        "beats_identity_on_fresh": true,
+        "command": "python -m app.campaign.runner --rounds round_20",
+        "exit_status": 0,
+        "fresh_input_hash": "74e6916fea64cb19",
+        "fresh_seed": 20260303,
+        "frozen_key": "0d873fd8892cadef",
+        "frozen_rules": 3,
+        "frozen_stack": [
+          {
+            "kind": "xor_prev_row",
+            "params": {
+              "offset": 1
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 3,
+              "c": 0
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                0,
+                1,
+                3,
+                2,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        ],
+        "generalises_to_fresh": true,
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "note": "fresh cases come from a seed the runner never trains on; the verifier re-runs this scoring in its own process with --fresh",
+        "runner_wall_s": 0.046,
+        "scores": {
+          "dev": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.332835478,
+            "ok": true,
+            "rows": 64,
+            "scored_rows": 64,
+            "stack_key": "0d873fd8892cadef",
+            "stack_kinds": [
+              "xor_prev_row",
+              "affine",
+              "permute"
+            ]
+          },
+          "fresh": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.314453125,
+            "ok": true,
+            "rows": 64,
+            "scored_rows": 64,
+            "stack_key": "0d873fd8892cadef",
+            "stack_kinds": [
+              "xor_prev_row",
+              "affine",
+              "permute"
+            ]
+          },
+          "fresh_affine_reference": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.329764093,
+            "ok": true,
+            "rows": 64,
+            "scored_rows": 64,
+            "stack_key": "c0129daf0eafbb01",
+            "stack_kinds": [
+              "affine"
+            ]
+          },
+          "fresh_identity_baseline": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.32578125,
+            "ok": true,
+            "rows": 64,
+            "scored_rows": 64,
+            "stack_key": "4f53cda18c2baa0c",
+            "stack_kinds": []
+          },
+          "test": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.339307598,
+            "ok": true,
+            "rows": 64,
+            "scored_rows": 64,
+            "stack_key": "0d873fd8892cadef",
+            "stack_kinds": [
+              "xor_prev_row",
+              "affine",
+              "permute"
+            ]
+          }
+        },
+        "worker_ids": [
+          "hermes-a01",
+          "hermes-b01"
+        ]
+      },
+      "metrics_hash": "99c5bd0d2a3cbb057fdf86798877527785747b25db47ef8e8efc2cc5a9263ddd",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "fresh_seed": 20260303,
+          "frozen_stack": [
+            {
+              "kind": "xor_prev_row",
+              "params": {
+                "offset": 1
+              }
+            },
+            {
+              "kind": "affine",
+              "params": {
+                "a": 3,
+                "c": 0
+              }
+            },
+            {
+              "kind": "permute",
+              "params": {
+                "perm": [
+                  0,
+                  1,
+                  3,
+                  2,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              }
+            }
+          ],
+          "rows": 64
+        },
+        "expect_hash": "d37ac18d93d798504884525d2fe448a5854699a35ec4114b19c94368c17ebf97",
+        "frozen_stack": [
+          {
+            "kind": "xor_prev_row",
+            "params": {
+              "offset": 1
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 3,
+              "c": 0
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                0,
+                1,
+                3,
+                2,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        ],
+        "module": "app.campaign.rounds_ext",
+        "target": "round_20"
+      },
+      "round_id": "round_20",
+      "seeds": {},
+      "started_at": "2026-12-01T09:20:30Z",
+      "status": "completed",
+      "title": "Freeze the leading method and reproduce it in a clean VM on fresh cases",
+      "verdict": "pending",
+      "workers": [
+        "hermes-a01",
+        "hermes-b01"
+      ]
+    }
+  ],
+  "schema": "qacp-campaign/1.0.0"
+}

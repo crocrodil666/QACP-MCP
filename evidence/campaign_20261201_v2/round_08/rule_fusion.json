@@ -1,0 +1,135 @@
+{
+  "arms": {
+    "fused_union": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.334569036,
+      "ok": true,
+      "rows": 48,
+      "scored_rows": 48,
+      "stack_key": "0b9216fa418b1f6a",
+      "stack_kinds": [
+        "xor_prev_row",
+        "affine",
+        "permute",
+        "nibble_swap",
+        "rotl",
+        "affine",
+        "permute"
+      ]
+    },
+    "fused_vote": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.34222835,
+      "ok": true,
+      "rows": 48,
+      "scored_rows": 48,
+      "stack_key": "4f53cda18c2baa0c",
+      "stack_kinds": []
+    },
+    "pool_a": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.341901552,
+      "ok": true,
+      "rows": 48,
+      "scored_rows": 48,
+      "stack_key": "76cc9a71730f17f2",
+      "stack_kinds": [
+        "xor_prev_row",
+        "affine",
+        "permute"
+      ]
+    },
+    "pool_b": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.342279412,
+      "ok": true,
+      "rows": 48,
+      "scored_rows": 48,
+      "stack_key": "dd940fb9a66a9b4c",
+      "stack_kinds": [
+        "nibble_swap",
+        "rotl",
+        "affine",
+        "permute"
+      ]
+    }
+  },
+  "best_arm": "fused_union",
+  "best_error": 0.334569036,
+  "dev_input_hash": "d2288d55b5cb0b0c",
+  "rejections": [
+    0,
+    0
+  ],
+  "union_key": "0b9216fa418b1f6a",
+  "union_rules": 7,
+  "union_stack": [
+    {
+      "kind": "xor_prev_row",
+      "params": {
+        "offset": 1
+      }
+    },
+    {
+      "kind": "affine",
+      "params": {
+        "a": 1,
+        "c": 0
+      }
+    },
+    {
+      "kind": "permute",
+      "params": {
+        "perm": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "nibble_swap",
+      "params": {}
+    },
+    {
+      "kind": "rotl",
+      "params": {
+        "k": 3
+      }
+    },
+    {
+      "kind": "affine",
+      "params": {
+        "a": 137,
+        "c": 51
+      }
+    },
+    {
+      "kind": "permute",
+      "params": {
+        "perm": [
+          3,
+          0,
+          5,
+          2,
+          7,
+          4,
+          1,
+          6
+        ]
+      }
+    }
+  ],
+  "vote_key": "4f53cda18c2baa0c",
+  "vote_rules": 0,
+  "vote_stack": []
+}

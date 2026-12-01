@@ -1,0 +1,118 @@
+{
+  "campaign_id": "loadtest_50",
+  "counts": {
+    "campaign_id": "loadtest_50",
+    "root": "evidence\\loadtest_50",
+    "rounds_attempted": 1,
+    "rounds_completed": 1,
+    "rounds_independently_verified": 1,
+    "verified_by": "app.campaign.verifier (separate process)",
+    "verified_count_starts_at_zero": true
+  },
+  "fresh_replay": {
+    "ok": false,
+    "reason": "no frozen stack recorded in the manifest"
+  },
+  "load_test": {
+    "labelled": "live endpoint, not stubbed",
+    "live_calls": 100,
+    "live_calls_ok": 100,
+    "live_workers": 100,
+    "peak_concurrency_measured": 100,
+    "ran": true,
+    "requested_per_pool": 50,
+    "scaled": [
+      {
+        "added": 45,
+        "lab_size": 55,
+        "pool": "A",
+        "pool_size": 50,
+        "requested": 50
+      },
+      {
+        "added": 45,
+        "lab_size": 100,
+        "pool": "B",
+        "pool_size": 50,
+        "requested": 50
+      }
+    ],
+    "wall_s": 30.394
+  },
+  "manifest": "evidence\\loadtest_50\\manifest.json",
+  "model_calls_recorded": 1,
+  "model_probe": {
+    "base_url": "https://ollama.com",
+    "both_ok": true,
+    "configured": true,
+    "models": {
+      "A": {
+        "answer": "Four",
+        "error": "",
+        "eval_count": 18,
+        "model": "deepseek-v4.1-flash:cloud",
+        "ok": true,
+        "prompt_sha256": "f33fd7b42ec088cd6fd5968196eb3d68d8c76df7cf926ef75ac8877dca0b7cdd",
+        "status": 200,
+        "wall_s": 3.089
+      },
+      "B": {
+        "answer": "4",
+        "error": "",
+        "eval_count": 2,
+        "model": "mimo-v2.6-flash",
+        "ok": true,
+        "prompt_sha256": "e12eb9b58ab7f5d8afdf2a17f97e49a4c4c2b8001923e282f1dad99623bd6fa6",
+        "status": 200,
+        "wall_s": 1.482
+      }
+    }
+  },
+  "model_usage": {
+    "by_model": {
+      "deepseek-v4.1-flash:cloud": {
+        "calls": 52,
+        "eval_tokens": 266,
+        "ok": 52,
+        "wall_s": 1216.949
+      },
+      "mimo-v2.6-flash": {
+        "calls": 51,
+        "eval_tokens": 102,
+        "ok": 51,
+        "wall_s": 1242.035
+      }
+    },
+    "credentials_in_records": false,
+    "total_calls": 103
+  },
+  "root": "evidence\\loadtest_50",
+  "rounds": [
+    {
+      "metrics_hash": "2c523bc29fd86cdcb0af171eb5857079e1cff3ea4e6f236ae379ee2c7602eced",
+      "round_id": "round_01",
+      "status": "completed"
+    }
+  ],
+  "verdict": {
+    "rounds_checked": 1,
+    "rounds_failed": 0,
+    "rounds_unverified": 0,
+    "rounds_verified": 1
+  },
+  "verdict_path": "evidence\\loadtest_50\\verdict.json",
+  "worker_report": {
+    "audit_events": 102,
+    "lab_max": 100,
+    "live_workers": 100,
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "pool_a": 50,
+    "pool_b": 50,
+    "pool_max": 50,
+    "strikes": 0,
+    "terminated": []
+  }
+}

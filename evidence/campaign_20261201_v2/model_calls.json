@@ -1,0 +1,102 @@
+[
+  {
+    "attempts": 1,
+    "call_id": "052ce11d-73b5-4f35-9ba1-e93abaa3a960",
+    "dev_input_hash": "b0ed12a5f57d870a",
+    "error": "",
+    "eval_count": 121,
+    "model": "deepseek-v4.1-flash:cloud",
+    "ok": true,
+    "parsed_stack": [
+      {
+        "kind": "xor_prev_row",
+        "params": {
+          "offset": 1
+        }
+      },
+      {
+        "kind": "affine",
+        "params": {
+          "a": 1,
+          "c": 0
+        }
+      },
+      {
+        "kind": "permute",
+        "params": {
+          "perm": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      }
+    ],
+    "pool": "A",
+    "prompt_sha256": "668f39d32e31a1beaf92889a619cf06e788e18c643c3d17a2456214293415112",
+    "rationale": "Insufficient evidence: the six input-output pairs do not determine a unique composition of the allowed invertible steps, so no specific stack can be verified.",
+    "requested_seed": 20260101,
+    "status": 200,
+    "text": "{\"stack\": [{\"kind\": \"xor_prev_row\", \"params\": {\"offset\": 1}}, {\"kind\": \"affine\", \"params\": {\"a\": 1, \"c\": 0}}, {\"kind\": \"permute\", \"params\": {\"perm\": [0, 1, 2, 3, 4, 5, 6, 7]}}], \"rationale\": \"Insufficient evidence: the six input-output pairs do not determine a unique composition of the allowed invertible steps, so no specific stack can be verified.\"}",
+    "thinking_chars": 0,
+    "wall_s": 2.171,
+    "worker_id": "hermes-a01"
+  },
+  {
+    "attempts": 1,
+    "call_id": "46794822-0b92-47c9-bfe5-e606afda1391",
+    "dev_input_hash": "b0ed12a5f57d870a",
+    "error": "",
+    "eval_count": 133,
+    "model": "mimo-v2.6-flash",
+    "ok": true,
+    "parsed_stack": [
+      {
+        "kind": "nibble_swap",
+        "params": {}
+      },
+      {
+        "kind": "rotl",
+        "params": {
+          "k": 3
+        }
+      },
+      {
+        "kind": "affine",
+        "params": {
+          "a": 137,
+          "c": 51
+        }
+      },
+      {
+        "kind": "permute",
+        "params": {
+          "perm": [
+            3,
+            0,
+            5,
+            2,
+            7,
+            4,
+            1,
+            6
+          ]
+        }
+      }
+    ],
+    "pool": "B",
+    "prompt_sha256": "668f39d32e31a1beaf92889a619cf06e788e18c643c3d17a2456214293415112",
+    "rationale": "Tested combinations of nibble swap, rotation, affine byte map, and byte permutation against all six development pairs to find a consistent invertible composition.",
+    "requested_seed": 20260101,
+    "status": 200,
+    "text": "{\"stack\": [{\"kind\": \"nibble_swap\", \"params\": {}}, {\"kind\": \"rotl\", \"params\": {\"k\": 3}}, {\"kind\": \"affine\", \"params\": {\"a\": 137, \"c\": 51}}, {\"kind\": \"permute\", \"params\": {\"perm\": [3, 0, 5, 2, 7, 4, 1, 6]}}], \"rationale\": \"Tested combinations of nibble swap, rotation, affine byte map, and byte permutation against all six development pairs to find a consistent invertible composition.\"}",
+    "thinking_chars": 0,
+    "wall_s": 2.093,
+    "worker_id": "hermes-b01"
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "bytes": 400,
+      "path": "round_04/dense_vs_sparse.json",
+      "sha256": "b47d4001db13fd382bfec74679e5d518df7d6c61cc336c0c138a3e76dc0be231"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_04",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:19Z",
+  "metrics": {
+    "agents": 24,
+    "command": "python -m app.campaign.runner --rounds round_04",
+    "dense_ops": 96,
+    "dense_sha256": "9dfc594a2563acff6112e45d5cc6eb293e951895e1f41a96872d59a6160c316c",
+    "exit_status": 0,
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "op_ratio": 0.25,
+    "rules": 4,
+    "runner_wall_s": 0.051,
+    "sparse_matches_dense_on_kept_rows": true,
+    "sparse_modulus": 4,
+    "sparse_ops": 24,
+    "sparse_rows": 6,
+    "sparse_sha256": "59d93643e812045e2581b30bfdea38602938d4070be32456febea2de36598dd1",
+    "untouched_rows_unchanged": true,
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "380d3249aab528d26653a916c968b256d532346fc2ed0d2328022c75f7d5f07c",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "agents": 24,
+      "seed": 41001,
+      "sparse_mod": 4,
+      "stack": [
+        {
+          "kind": "nibble_swap",
+          "params": {}
+        },
+        {
+          "kind": "rotl",
+          "params": {
+            "k": 3
+          }
+        },
+        {
+          "kind": "affine",
+          "params": {
+            "a": 137,
+            "c": 51
+          }
+        },
+        {
+          "kind": "permute",
+          "params": {
+            "perm": [
+              3,
+              0,
+              5,
+              2,
+              7,
+              4,
+              1,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    "expect_hash": "36d525d488a766c07d12c0b23b8585be9a3c343233c059dc0df5c3b325e0d7d3",
+    "module": "app.campaign.rounds",
+    "target": "round_04"
+  },
+  "round_id": "round_04",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:19Z",
+  "status": "completed",
+  "title": "Compare dense and sparse agent-matrix computation",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

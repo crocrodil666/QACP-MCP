@@ -1,0 +1,160 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1149,
+      "path": "round_12/live_self_coding.json",
+      "sha256": "e02879180277946a20c658140cb528e05caba3a7a526c0c7aed8b04755186fbb"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_12",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:20Z",
+  "metrics": {
+    "boundaries": [
+      {
+        "applied": 4,
+        "digest": "3fa7d389cca87e4a",
+        "queued": 0,
+        "rule_version": 4,
+        "step": 1
+      },
+      {
+        "applied": 0,
+        "digest": "3fa7d389cca87e4a",
+        "queued": 0,
+        "rule_version": 4,
+        "step": 2
+      },
+      {
+        "applied": 2,
+        "digest": "733083d65c492600",
+        "queued": 2,
+        "rule_version": 5,
+        "step": 3
+      },
+      {
+        "applied": 0,
+        "digest": "733083d65c492600",
+        "queued": 0,
+        "rule_version": 5,
+        "step": 4
+      },
+      {
+        "applied": 0,
+        "digest": "733083d65c492600",
+        "queued": 0,
+        "rule_version": 5,
+        "step": 5
+      },
+      {
+        "applied": 0,
+        "digest": "733083d65c492600",
+        "queued": 0,
+        "rule_version": 5,
+        "step": 6
+      }
+    ],
+    "command": "python -m app.campaign.runner --rounds round_12",
+    "digest_changed_after_patch": true,
+    "exit_status": 0,
+    "final_digest": "733083d65c492600e3715c21554ba6b6374b9e29f588ac7cf3b9db684fef6d27",
+    "final_rule_version": 5,
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "patch_applied_at_deterministic_boundary": true,
+    "patch_ops": 2,
+    "patch_queued_at": 3,
+    "rejected_ops": 0,
+    "runner_wall_s": 0.033,
+    "seed": 121001,
+    "steps": 6,
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "00f33f3ff0ebf29f2d266ac17363ad45b63c8cb2abc870d77e526b34378ba9d5",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "agents": 8,
+      "base": [
+        {
+          "kind": "nibble_swap",
+          "params": {}
+        },
+        {
+          "kind": "rotl",
+          "params": {
+            "k": 3
+          }
+        },
+        {
+          "kind": "affine",
+          "params": {
+            "a": 137,
+            "c": 51
+          }
+        },
+        {
+          "kind": "permute",
+          "params": {
+            "perm": [
+              3,
+              0,
+              5,
+              2,
+              7,
+              4,
+              1,
+              6
+            ]
+          }
+        }
+      ],
+      "patch": [
+        {
+          "author": "self_coding",
+          "op": "rule.commit",
+          "rule": {
+            "kind": "rotl",
+            "params": {
+              "k": 2
+            }
+          }
+        },
+        {
+          "op": "state.apply_stack",
+          "rule_ids": [
+            "rule_0001",
+            "rule_0002",
+            "rule_0003",
+            "rule_0004"
+          ]
+        }
+      ],
+      "patch_boundary": 3,
+      "seed": 121001,
+      "steps": 6
+    },
+    "expect_hash": "00643b40632e0d6706ecff4672f065530e4cf1196fef10082fb86166febd7b3b",
+    "module": "app.campaign.rounds_ext",
+    "target": "round_12"
+  },
+  "round_id": "round_12",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:20Z",
+  "status": "completed",
+  "title": "Apply validated self-coding patches during a running experiment",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "agents": 16,
+  "all_round_trips_ok": true,
+  "candidate_round_trip_ok": true,
+  "candidate_stack": {
+    "digest_before": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+    "digest_forward": "f1e29ebc7cab0dd355273ecb43e175c510106b39463d43553d22bdad7aea29eb",
+    "digest_restored": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+    "round_trip_ok": true,
+    "rules": [
+      "nibble_swap",
+      "rotl",
+      "affine",
+      "permute"
+    ]
+  },
+  "hidden_stack": {
+    "digest_before": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+    "digest_forward": "20fe05792bd17e80aff13debfc22f7c31dd8e6eb66a067c1285b11710785fe67",
+    "digest_restored": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+    "round_trip_ok": true,
+    "rules": [
+      "sub_table",
+      "xor_prev_row",
+      "rotl",
+      "affine",
+      "permute",
+      "xor_const"
+    ]
+  },
+  "seed": 101001
+}

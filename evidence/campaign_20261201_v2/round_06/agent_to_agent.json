@@ -1,0 +1,12 @@
+{
+  "agents": 8,
+  "coupled_sha256": "e63857f9477c125171e0eaf12b5502b36c4d0f05baa56022db43f89c452b1ec7",
+  "coupling_changes_result": true,
+  "independent_sha256": "fec72d27b16a96af698d5403340e941fad51f3b74afc400d8375e8593795e60f",
+  "model_stack_key": "dd940fb9a66a9b4c",
+  "model_stack_rules": 4,
+  "one_byte_edit_reached_neighbour": true,
+  "rows_affected_by_one_byte": 7,
+  "rules": 2,
+  "stack_key": "d3e047922282b83c"
+}

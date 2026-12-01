@@ -1,0 +1,17 @@
+{
+  "backend": "cirq.Simulator",
+  "classical_control": {
+    "correlated_fraction": 0.273438,
+    "description": "independent fair bits, matched shots and marginals",
+    "expected_by_chance": 0.25
+  },
+  "entanglement_advantage_observed": true,
+  "ghz_mass_sampled": 1.0,
+  "kind": "simulation",
+  "leakage": 0.0,
+  "note": "simulated GHZ state versus a matched classical bit-string control",
+  "qubits": 3,
+  "seed": 161001,
+  "shots": 512,
+  "state_fidelity": 0.999999966
+}

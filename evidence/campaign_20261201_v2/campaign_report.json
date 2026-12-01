@@ -1,0 +1,229 @@
+{
+  "campaign_id": "campaign_20261201_v2",
+  "counts": {
+    "campaign_id": "campaign_20261201_v2",
+    "root": "evidence\\campaign_20261201_v2",
+    "rounds_attempted": 20,
+    "rounds_completed": 20,
+    "rounds_independently_verified": 20,
+    "verified_by": "app.campaign.verifier (separate process)",
+    "verified_count_starts_at_zero": true
+  },
+  "fresh_replay": {
+    "evaluator": "app.campaign.bench.evaluate inside the verifier process",
+    "fresh_input_hash": "74e6916fea64cb19",
+    "ok": true,
+    "score": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.314453125,
+      "ok": true,
+      "rows": 64,
+      "scored_rows": 64,
+      "stack_key": "0d873fd8892cadef",
+      "stack_kinds": [
+        "xor_prev_row",
+        "affine",
+        "permute"
+      ]
+    },
+    "seed": 20260303
+  },
+  "load_test": {
+    "labelled": "live endpoint, not stubbed",
+    "live_calls": 20,
+    "live_calls_ok": 20,
+    "live_workers": 20,
+    "peak_concurrency_measured": 20,
+    "ran": true,
+    "requested_per_pool": 10,
+    "scaled": [
+      {
+        "added": 5,
+        "lab_size": 15,
+        "pool": "A",
+        "pool_size": 10,
+        "requested": 10
+      },
+      {
+        "added": 5,
+        "lab_size": 20,
+        "pool": "B",
+        "pool_size": 10,
+        "requested": 10
+      }
+    ],
+    "wall_s": 7.213
+  },
+  "manifest": "evidence\\campaign_20261201_v2\\manifest.json",
+  "model_calls_recorded": 2,
+  "model_probe": {
+    "base_url": "https://ollama.com",
+    "both_ok": true,
+    "configured": true,
+    "models": {
+      "A": {
+        "answer": "Four",
+        "error": "",
+        "eval_count": 29,
+        "model": "deepseek-v4.1-flash:cloud",
+        "ok": true,
+        "prompt_sha256": "f33fd7b42ec088cd6fd5968196eb3d68d8c76df7cf926ef75ac8877dca0b7cdd",
+        "status": 200,
+        "wall_s": 4.449
+      },
+      "B": {
+        "answer": "4",
+        "error": "",
+        "eval_count": 2,
+        "model": "mimo-v2.6-flash",
+        "ok": true,
+        "prompt_sha256": "e12eb9b58ab7f5d8afdf2a17f97e49a4c4c2b8001923e282f1dad99623bd6fa6",
+        "status": 200,
+        "wall_s": 2.038
+      }
+    }
+  },
+  "model_usage": {
+    "by_model": {
+      "deepseek-v4.1-flash:cloud": {
+        "calls": 12,
+        "eval_tokens": 180,
+        "ok": 12,
+        "wall_s": 67.603
+      },
+      "mimo-v2.6-flash": {
+        "calls": 12,
+        "eval_tokens": 155,
+        "ok": 12,
+        "wall_s": 65.853
+      }
+    },
+    "credentials_in_records": false,
+    "total_calls": 24
+  },
+  "root": "evidence\\campaign_20261201_v2",
+  "rounds": [
+    {
+      "metrics_hash": "24f67014af9341089ea520f586adb3fad046c283602fc6cd1afc028106778271",
+      "round_id": "round_01",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "fcfe5b325a789f1314cf4e7242ac56cb75c57519de75078a7f89d1c9df63f2eb",
+      "round_id": "round_02",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "8a13945e23019a971182e694c884ba14fba940a6caf30575593db6d8a8515ccb",
+      "round_id": "round_03",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "380d3249aab528d26653a916c968b256d532346fc2ed0d2328022c75f7d5f07c",
+      "round_id": "round_04",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "d41171032163467509137ce3c99b34ee5658af3344782f29e33ee4f410b427d1",
+      "round_id": "round_05",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "68c7b6a1dce7ab2bc15d33f50fa1b895711ed3d5dffefbdeb99a5d684f3647a2",
+      "round_id": "round_06",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "61005474fcc8df467d5f73925300d48f1e50171a7e6cadb43476888dc3bf9cf3",
+      "round_id": "round_07",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "770ab24f1451d1fc87330aff1a9ce898b09140021c0c20952ddf51c288af252a",
+      "round_id": "round_08",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "5e9eafbdc87fd77f8e16b180d13b8053e419460a9c1c83daea85f36b01590647",
+      "round_id": "round_09",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "0a96835b28197f0232dfd38b0db602d3a93a420a8ccf6e553eab8171370ef61f",
+      "round_id": "round_10",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "c703ac1155567418081d5d90aa7c4732229006ffd31c4969a3d446462c754e25",
+      "round_id": "round_11",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "00f33f3ff0ebf29f2d266ac17363ad45b63c8cb2abc870d77e526b34378ba9d5",
+      "round_id": "round_12",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "842f9355771d99c0250e58edd8dd819d5f6053f175ffe6a5b14fc333ed776844",
+      "round_id": "round_13",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "3fb2d51515a6af104692111ffc89834e4d18d106e261f08660400bb11c3bd191",
+      "round_id": "round_14",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "cf172d41d13d6aebd756ea00091b70fe67a4d413ad8e109ffc6527e0d5d77a88",
+      "round_id": "round_15",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "19836d05fced7e095f010e06c0fed8a47fd9e6abfc3661dc9b097263e11294bb",
+      "round_id": "round_16",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "7589d5bcb0b777686a398839af9db823693cf3c8560663015e5a7dbcb6ecf5a2",
+      "round_id": "round_17",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "2dae6236c9170d44db79c379694a6ee64152078f177119cb274c44f2807e4257",
+      "round_id": "round_18",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "74b073d4a9a57750b4ae09afcc1c3f1fa1c4d7278b7ca5d20d3d399e2010452f",
+      "round_id": "round_19",
+      "status": "completed"
+    },
+    {
+      "metrics_hash": "99c5bd0d2a3cbb057fdf86798877527785747b25db47ef8e8efc2cc5a9263ddd",
+      "round_id": "round_20",
+      "status": "completed"
+    }
+  ],
+  "verdict": {
+    "rounds_checked": 20,
+    "rounds_failed": 0,
+    "rounds_unverified": 0,
+    "rounds_verified": 20
+  },
+  "verdict_path": "evidence\\campaign_20261201_v2\\verdict.json",
+  "worker_report": {
+    "audit_events": 22,
+    "lab_max": 100,
+    "live_workers": 20,
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "pool_a": 10,
+    "pool_b": 10,
+    "pool_max": 50,
+    "strikes": 0,
+    "terminated": []
+  }
+}

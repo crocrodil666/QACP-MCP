@@ -1,0 +1,17 @@
+{
+  "backend": "cirq.Simulator",
+  "classical_control": {
+    "classical_bits": 1,
+    "fidelity": 0.625,
+    "protocol": "measure in the computational basis and re-prepare"
+  },
+  "expected_p_one": 0.25,
+  "kind": "simulation",
+  "note": "simulated teleportation fidelity of the reduced receiver state",
+  "output_state_fidelity": 1.000000064,
+  "sampled_p_one": 0.263672,
+  "seed": 171001,
+  "shots": 512,
+  "teleportation_beats_classical_control": true,
+  "theta_rad": 1.047197551
+}

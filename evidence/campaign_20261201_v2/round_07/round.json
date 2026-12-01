@@ -1,0 +1,144 @@
+{
+  "artifacts": [
+    {
+      "bytes": 539,
+      "path": "round_07/state_fusion.json",
+      "sha256": "dee5eb1a8b53c59b955b364bfc870df6316b7155c4bcd8a729deebc26a73b8b6"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_07",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:19Z",
+  "metrics": {
+    "agents": 3,
+    "best_individual_error": 0.313184232,
+    "command": "python -m app.campaign.runner --rounds round_07",
+    "dev_input_hash": "d2288d55b5cb0b0c",
+    "exit_status": 0,
+    "fuse_mode": "majority",
+    "fused_error": 0.349857026,
+    "fused_sha256": "bc36575c5e6c6597b3bc93a5c768992d1fceb725247495a0dd4acde69a0aea45",
+    "fusion_beats_best_individual": false,
+    "fusion_equals_best_individual": false,
+    "individual_errors": {
+      "agent_a": 0.341901552,
+      "agent_b": 0.342279412,
+      "agent_local": 0.313184232
+    },
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "note": "fusion of agent matrices against independent workers on the same cases",
+    "runner_wall_s": 0.049,
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "61005474fcc8df467d5f73925300d48f1e50171a7e6cadb43476888dc3bf9cf3",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "dev_seed": 20260101,
+      "mode": "majority",
+      "rows": 48,
+      "stacks": {
+        "agent_a": [
+          {
+            "kind": "xor_prev_row",
+            "params": {
+              "offset": 1
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 1,
+              "c": 0
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        ],
+        "agent_b": [
+          {
+            "kind": "nibble_swap",
+            "params": {}
+          },
+          {
+            "kind": "rotl",
+            "params": {
+              "k": 3
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 137,
+              "c": 51
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                3,
+                0,
+                5,
+                2,
+                7,
+                4,
+                1,
+                6
+              ]
+            }
+          }
+        ],
+        "agent_local": [
+          {
+            "kind": "affine",
+            "params": {
+              "a": 3,
+              "c": 17
+            }
+          },
+          {
+            "kind": "nibble_swap",
+            "params": {}
+          }
+        ]
+      }
+    },
+    "expect_hash": "fa135fff235084ec64f65c077f7e7b539fc960a76d70785bad308f369e2512d1",
+    "module": "app.campaign.rounds",
+    "target": "round_07"
+  },
+  "round_id": "round_07",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:19Z",
+  "status": "completed",
+  "title": "Fuse agent states and compare with independent workers",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

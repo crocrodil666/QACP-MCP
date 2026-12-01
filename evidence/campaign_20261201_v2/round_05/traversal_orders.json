@@ -1,0 +1,15 @@
+{
+  "agents": 16,
+  "all_orders_agree": true,
+  "block_rows": 4,
+  "blocked_ops": 4,
+  "column_wise_ops": 8,
+  "digests": {
+    "blocked": "dc76f5c4c068d799f85590a1441ad8120c52d1d285b5506c11541e5141265b00",
+    "column_wise": "dc76f5c4c068d799f85590a1441ad8120c52d1d285b5506c11541e5141265b00",
+    "row_wise": "dc76f5c4c068d799f85590a1441ad8120c52d1d285b5506c11541e5141265b00"
+  },
+  "per_byte_rules": 1,
+  "row_wise_ops": 16,
+  "stack_key": "1f08e51ef9e8fd24"
+}

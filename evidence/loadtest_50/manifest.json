@@ -1,0 +1,161 @@
+{
+  "campaign_id": "loadtest_50",
+  "created_at": "2026-12-01T09:22:18Z",
+  "manifest_sha256": "999e8c35b63e283a167a2ced5275a5e186b1c27160398af3c2eb4dbf85e7b810",
+  "meta": {
+    "campaign_id": "loadtest_50",
+    "created_at": "2026-12-01T09:22:18Z",
+    "environment": {
+      "cwd": "C:\\Users\\KATHY\\.cline\\data\\workspaces\\chat\\qacp-mcp",
+      "git_revision": "fd245fbd48446e1223bfa93bd7e80a028195392b",
+      "node": "C:\\Program Files\\nodejs\\node.EXE",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "python": "3.11.9"
+    },
+    "model_probe": {
+      "base_url": "https://ollama.com",
+      "both_ok": true,
+      "configured": true,
+      "models": {
+        "A": {
+          "answer": "Four",
+          "error": "",
+          "eval_count": 18,
+          "model": "deepseek-v4.1-flash:cloud",
+          "ok": true,
+          "prompt_sha256": "f33fd7b42ec088cd6fd5968196eb3d68d8c76df7cf926ef75ac8877dca0b7cdd",
+          "status": 200,
+          "wall_s": 3.089
+        },
+        "B": {
+          "answer": "4",
+          "error": "",
+          "eval_count": 2,
+          "model": "mimo-v2.6-flash",
+          "ok": true,
+          "prompt_sha256": "e12eb9b58ab7f5d8afdf2a17f97e49a4c4c2b8001923e282f1dad99623bd6fa6",
+          "status": 200,
+          "wall_s": 1.482
+        }
+      }
+    },
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "placeholders": [
+      "OLLAMA_BASE_URL",
+      "OLLAMA_API_KEY",
+      "MODEL_A",
+      "MODEL_B"
+    ],
+    "pool_start": 5,
+    "runner": "python -m app.campaign.runner",
+    "seeds": {
+      "dev": 20260101,
+      "fresh": 20260303,
+      "test": 20260202
+    }
+  },
+  "round_hashes": {
+    "round_01": "2c523bc29fd86cdcb0af171eb5857079e1cff3ea4e6f236ae379ee2c7602eced"
+  },
+  "rounds": [
+    {
+      "artifacts": [
+        {
+          "bytes": 1201,
+          "path": "round_01/benchmark_validation.json",
+          "sha256": "af741ab2908fffec3a763fc778d95d9716f7a372f3d5e9eaf5818e041148f50f"
+        },
+        {
+          "bytes": 2536,
+          "path": "round_01/round.json",
+          "sha256": "ede3ff2808cedf69a495e8638387276186e54e10d4a5a08092ec5c25d8cce3b4"
+        }
+      ],
+      "command": "python -m app.campaign.runner --rounds round_01",
+      "exit_status": 0,
+      "finished_at": "2026-12-01T09:22:18Z",
+      "metrics": {
+        "all_checks_pass": true,
+        "benchmark": "SIGMA-8",
+        "checks": {
+          "blind_affine_is_worse_than_truth": true,
+          "collision_rate_in_unit_interval": true,
+          "hidden_is_not_a_single_affine_map": true,
+          "identity_is_worse_than_truth": true,
+          "pinned_cases_are_reproducible": true,
+          "scorer_is_bounded": true,
+          "truth_scores_zero": true
+        },
+        "command": "python -m app.campaign.runner --rounds round_01",
+        "exit_status": 0,
+        "hidden_stack_kinds": [
+          "sub_table",
+          "xor_prev_row",
+          "rotl",
+          "affine",
+          "permute",
+          "xor_const"
+        ],
+        "input_hash": "b0ed12a5f57d870a",
+        "models": {
+          "A": "deepseek-v4.1-flash:cloud",
+          "B": "mimo-v2.6-flash"
+        },
+        "runner_wall_s": 0.054,
+        "scores": {
+          "blind_affine_reference": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.344623162,
+            "rows": 64,
+            "scored_rows": 64
+          },
+          "identity_baseline": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 0.0,
+            "mean_byte_error": 0.346109069,
+            "rows": 64,
+            "scored_rows": 64
+          },
+          "truth": {
+            "collision_rate": 0.0,
+            "exact_row_fraction": 1.0,
+            "mean_byte_error": 0.0,
+            "rows": 64,
+            "scored_rows": 64
+          }
+        },
+        "seed": 20260101,
+        "target_hash": "4e000f450d946972",
+        "truth_table_sha256_16": "5b02332b8bb03cfb",
+        "worker_ids": []
+      },
+      "metrics_hash": "2c523bc29fd86cdcb0af171eb5857079e1cff3ea4e6f236ae379ee2c7602eced",
+      "models": {
+        "A": "deepseek-v4.1-flash:cloud",
+        "B": "mimo-v2.6-flash"
+      },
+      "note": "",
+      "replay": {
+        "args": {
+          "rows": 64,
+          "seed": 20260101
+        },
+        "expect_hash": "9fef71bdfa965f2e774675debb4a0b1fd12b49285424e417d97f92c01a0d9af8",
+        "module": "app.campaign.rounds",
+        "target": "round_01"
+      },
+      "round_id": "round_01",
+      "seeds": {},
+      "started_at": "2026-12-01T09:22:18Z",
+      "status": "completed",
+      "title": "Validate the invented benchmark, scorer and reference outputs",
+      "verdict": "pending",
+      "workers": []
+    }
+  ],
+  "schema": "qacp-campaign/1.0.0"
+}

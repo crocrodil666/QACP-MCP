@@ -1,0 +1,115 @@
+{
+  "artifacts": [
+    {
+      "bytes": 994,
+      "path": "round_10/reversibility.json",
+      "sha256": "68bc628dd5ddfb5df080aabaa02cff0c73bfbae76636a2ef43745875931254a8"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_10",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:20Z",
+  "metrics": {
+    "agents": 16,
+    "all_round_trips_ok": true,
+    "candidate_round_trip_ok": true,
+    "candidate_stack": {
+      "digest_before": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+      "digest_forward": "f1e29ebc7cab0dd355273ecb43e175c510106b39463d43553d22bdad7aea29eb",
+      "digest_restored": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+      "round_trip_ok": true,
+      "rules": [
+        "nibble_swap",
+        "rotl",
+        "affine",
+        "permute"
+      ]
+    },
+    "command": "python -m app.campaign.runner --rounds round_10",
+    "exit_status": 0,
+    "hidden_stack": {
+      "digest_before": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+      "digest_forward": "20fe05792bd17e80aff13debfc22f7c31dd8e6eb66a067c1285b11710785fe67",
+      "digest_restored": "7548b2870361071a5bf37b7d05a0ff6a74d186ec32d1d65a7c5ae129d1a24389",
+      "round_trip_ok": true,
+      "rules": [
+        "sub_table",
+        "xor_prev_row",
+        "rotl",
+        "affine",
+        "permute",
+        "xor_const"
+      ]
+    },
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "runner_wall_s": 0.053,
+    "seed": 101001,
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "0a96835b28197f0232dfd38b0db602d3a93a420a8ccf6e553eab8171370ef61f",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "agents": 16,
+      "case_seed": 20260101,
+      "seed": 101001,
+      "stack": [
+        {
+          "kind": "nibble_swap",
+          "params": {}
+        },
+        {
+          "kind": "rotl",
+          "params": {
+            "k": 3
+          }
+        },
+        {
+          "kind": "affine",
+          "params": {
+            "a": 137,
+            "c": 51
+          }
+        },
+        {
+          "kind": "permute",
+          "params": {
+            "perm": [
+              3,
+              0,
+              5,
+              2,
+              7,
+              4,
+              1,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    "expect_hash": "ba5da63c665b23c415a1fc2d06cc8871df1b604741fddde8bc382d6f0680b910",
+    "module": "app.campaign.rounds",
+    "target": "round_10"
+  },
+  "round_id": "round_10",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:20Z",
+  "status": "completed",
+  "title": "Test reversible computation with forward and inverse checks",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

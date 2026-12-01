@@ -1,0 +1,176 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1502,
+      "path": "round_02/baselines.json",
+      "sha256": "a08e598a8c24265bcf3427cd44f799abb392a1a5c6b4b00a58ba623f207a228e"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_02",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:19Z",
+  "metrics": {
+    "affine_error": 0.336144301,
+    "arms": {
+      "direct_reference_affine": {
+        "collision_rate": 0.0,
+        "exact_row_fraction": 0.0,
+        "mean_byte_error": 0.336144301,
+        "ok": true,
+        "rows": 64,
+        "scored_rows": 64,
+        "stack_key": "c0129daf0eafbb01",
+        "stack_kinds": [
+          "affine"
+        ]
+      },
+      "fixed_rule_identity": {
+        "collision_rate": 0.0,
+        "exact_row_fraction": 0.0,
+        "mean_byte_error": 0.335638787,
+        "ok": true,
+        "rows": 64,
+        "scored_rows": 64,
+        "stack_key": "4f53cda18c2baa0c",
+        "stack_kinds": []
+      },
+      "model_a_proposal": {
+        "collision_rate": 0.0,
+        "exact_row_fraction": 0.0,
+        "mean_byte_error": 0.3265625,
+        "ok": true,
+        "rows": 64,
+        "scored_rows": 64,
+        "stack_key": "76cc9a71730f17f2",
+        "stack_kinds": [
+          "xor_prev_row",
+          "affine",
+          "permute"
+        ]
+      },
+      "model_b_proposal": {
+        "collision_rate": 0.0,
+        "exact_row_fraction": 0.0,
+        "mean_byte_error": 0.34754136,
+        "ok": true,
+        "rows": 64,
+        "scored_rows": 64,
+        "stack_key": "dd940fb9a66a9b4c",
+        "stack_kinds": [
+          "nibble_swap",
+          "rotl",
+          "affine",
+          "permute"
+        ]
+      }
+    },
+    "best_arm": "model_a_proposal",
+    "best_mean_byte_error": 0.3265625,
+    "command": "python -m app.campaign.runner --rounds round_02",
+    "dev_input_hash": "b0ed12a5f57d870a",
+    "exit_status": 0,
+    "identity_error": 0.335638787,
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "runner_wall_s": 4.416,
+    "test_input_hash": "fe60fc8368393588",
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "fcfe5b325a789f1314cf4e7242ac56cb75c57519de75078a7f89d1c9df63f2eb",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "candidates": {
+        "model_a_proposal": [
+          {
+            "kind": "xor_prev_row",
+            "params": {
+              "offset": 1
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 1,
+              "c": 0
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        ],
+        "model_b_proposal": [
+          {
+            "kind": "nibble_swap",
+            "params": {}
+          },
+          {
+            "kind": "rotl",
+            "params": {
+              "k": 3
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 137,
+              "c": 51
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                3,
+                0,
+                5,
+                2,
+                7,
+                4,
+                1,
+                6
+              ]
+            }
+          }
+        ]
+      },
+      "dev_seed": 20260101,
+      "rows": 64,
+      "test_seed": 20260202
+    },
+    "expect_hash": "8704568526e1502cb8c436f8578b989d7d15629c5956eb6642f3a80ec0182900",
+    "module": "app.campaign.rounds",
+    "target": "round_02"
+  },
+  "round_id": "round_02",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:14Z",
+  "status": "completed",
+  "title": "Measure the fixed-rule and direct reference baselines",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

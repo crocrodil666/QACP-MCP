@@ -1,0 +1,169 @@
+{
+  "artifacts": [
+    {
+      "bytes": 484,
+      "path": "round_13/cybernetic_feedback.json",
+      "sha256": "de36b9037155359689d3ab6097ea9dd35abec79c629ed490c9ec204208528450"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_13",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:20Z",
+  "metrics": {
+    "command": "python -m app.campaign.runner --rounds round_13",
+    "dev_input_hash": "d2288d55b5cb0b0c",
+    "error_monotone_nonincreasing": true,
+    "exit_status": 0,
+    "feedback_is_measured_error": true,
+    "gain": 0.5,
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "runner_wall_s": 0.061,
+    "steps_run": 2,
+    "trajectory": [
+      {
+        "chosen": "pool_a",
+        "control_signal": 0.170951,
+        "error": 0.341901552,
+        "step": 0
+      },
+      {
+        "chosen": "pool_a",
+        "control_signal": 0.170951,
+        "error": 0.341901552,
+        "step": 1
+      }
+    ],
+    "winner": "pool_a",
+    "winner_error": 0.341901552,
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "842f9355771d99c0250e58edd8dd819d5f6053f175ffe6a5b14fc333ed776844",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "candidates": {
+        "pool_a": [
+          {
+            "kind": "xor_prev_row",
+            "params": {
+              "offset": 1
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 1,
+              "c": 0
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        ],
+        "pool_a_mutated": [
+          {
+            "kind": "xor_prev_row",
+            "params": {
+              "offset": 1
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 1,
+              "c": 0
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        ],
+        "pool_b": [
+          {
+            "kind": "nibble_swap",
+            "params": {}
+          },
+          {
+            "kind": "rotl",
+            "params": {
+              "k": 3
+            }
+          },
+          {
+            "kind": "affine",
+            "params": {
+              "a": 137,
+              "c": 51
+            }
+          },
+          {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                3,
+                0,
+                5,
+                2,
+                7,
+                4,
+                1,
+                6
+              ]
+            }
+          }
+        ]
+      },
+      "dev_seed": 20260101,
+      "gain": 0.5,
+      "rows": 48,
+      "steps": 4
+    },
+    "expect_hash": "60e9dd16efa445066c8f6d3d67128d1b03a211b3916b85cf41e842a4b7629d58",
+    "module": "app.campaign.rounds_ext",
+    "target": "round_13"
+  },
+  "round_id": "round_13",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:20Z",
+  "status": "completed",
+  "title": "Test feedback-driven rule selection on development cases",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

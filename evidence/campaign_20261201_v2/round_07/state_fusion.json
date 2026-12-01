@@ -1,0 +1,16 @@
+{
+  "agents": 3,
+  "best_individual_error": 0.313184232,
+  "dev_input_hash": "d2288d55b5cb0b0c",
+  "fuse_mode": "majority",
+  "fused_error": 0.349857026,
+  "fused_sha256": "bc36575c5e6c6597b3bc93a5c768992d1fceb725247495a0dd4acde69a0aea45",
+  "fusion_beats_best_individual": false,
+  "fusion_equals_best_individual": false,
+  "individual_errors": {
+    "agent_a": 0.341901552,
+    "agent_b": 0.342279412,
+    "agent_local": 0.313184232
+  },
+  "note": "fusion of agent matrices against independent workers on the same cases"
+}

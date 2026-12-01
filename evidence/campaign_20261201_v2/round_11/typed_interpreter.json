@@ -1,0 +1,17 @@
+{
+  "applied": 7,
+  "deterministic_across_runs": true,
+  "digest": "b50858bf88b769f58c0fae05dce843936f159df34958f9823e840da5349b79c4",
+  "op_kinds": [
+    "noop",
+    "rule.commit",
+    "state.apply_stack",
+    "state.permute_rows",
+    "state.set_byte"
+  ],
+  "ops": 8,
+  "rejected": 1,
+  "rule_version": 3,
+  "seed": 111001,
+  "single_interpreter_covers_state_and_rules": true
+}

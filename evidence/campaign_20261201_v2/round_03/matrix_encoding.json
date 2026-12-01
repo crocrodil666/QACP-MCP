@@ -1,0 +1,23 @@
+{
+  "agents": 12,
+  "boundary_1": {
+    "applied": 3,
+    "rejected": 0,
+    "rule_version": 3
+  },
+  "boundary_2": {
+    "applied": 1,
+    "rejected": 0,
+    "rule_version": 3
+  },
+  "bytes": 96,
+  "cells": 8,
+  "collisions_after": 0.0,
+  "collisions_before": 0.0,
+  "digest_after": "ffa8b08295133c34d5140a398cb9d7398fd794ea312de45e3aa95f2ed7324086",
+  "matrix_changed": true,
+  "matrix_sha256": "7ff29537467cd2c4fa727072f52c7ac37e09660af5e899ae33e333066bb5b5a3",
+  "rule_count": 3,
+  "stack_key": "76cc9a71730f17f2",
+  "transformed_sha256": "ffa8b08295133c34d5140a398cb9d7398fd794ea312de45e3aa95f2ed7324086"
+}

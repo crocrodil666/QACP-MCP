@@ -1,0 +1,108 @@
+{
+  "artifacts": [
+    {
+      "bytes": 436,
+      "path": "round_06/agent_to_agent.json",
+      "sha256": "a0f3ec3f985006945556b7aef08b5113c51b6f1367c639e434a94ccb688a7e46"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_06",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:19Z",
+  "metrics": {
+    "agents": 8,
+    "command": "python -m app.campaign.runner --rounds round_06",
+    "coupled_sha256": "e63857f9477c125171e0eaf12b5502b36c4d0f05baa56022db43f89c452b1ec7",
+    "coupling_changes_result": true,
+    "exit_status": 0,
+    "independent_sha256": "fec72d27b16a96af698d5403340e941fad51f3b74afc400d8375e8593795e60f",
+    "model_stack_key": "dd940fb9a66a9b4c",
+    "model_stack_rules": 4,
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "one_byte_edit_reached_neighbour": true,
+    "rows_affected_by_one_byte": 7,
+    "rules": 2,
+    "runner_wall_s": 0.041,
+    "stack_key": "d3e047922282b83c",
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "68c7b6a1dce7ab2bc15d33f50fa1b895711ed3d5dffefbdeb99a5d684f3647a2",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "agents": 8,
+      "model_stack": [
+        {
+          "kind": "nibble_swap",
+          "params": {}
+        },
+        {
+          "kind": "rotl",
+          "params": {
+            "k": 3
+          }
+        },
+        {
+          "kind": "affine",
+          "params": {
+            "a": 137,
+            "c": 51
+          }
+        },
+        {
+          "kind": "permute",
+          "params": {
+            "perm": [
+              3,
+              0,
+              5,
+              2,
+              7,
+              4,
+              1,
+              6
+            ]
+          }
+        }
+      ],
+      "seed": 61001,
+      "stack": [
+        {
+          "kind": "xor_prev_row",
+          "params": {
+            "offset": 1
+          }
+        },
+        {
+          "kind": "rotl",
+          "params": {
+            "k": 5
+          }
+        }
+      ]
+    },
+    "expect_hash": "ceb6ce348b8c1386a847cc7cb41b12dbc8ea1de41851eccb12d2df7c38afe731",
+    "module": "app.campaign.rounds",
+    "target": "round_06"
+  },
+  "round_id": "round_06",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:19Z",
+  "status": "completed",
+  "title": "Test agent-to-agent transformations using local state updates",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

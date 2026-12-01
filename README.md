@@ -324,6 +324,10 @@ sources.
 - Free/paid Render instances can restart; SQLite and source snapshots live on
   the attached disk, but in-flight `submit_run` jobs are process-local and are
   marked failed rather than silently resumed after a restart.
+- The verified research campaign (`app/campaign/`, `docs/CAMPAIGN.md`) reports
+  counts separately: rounds attempted, completed and **independently verified**.
+  Only a separate verifier process can mark a round verified, and the honest
+  count of breakthrough-level discoveries in the current campaign is **zero**.
 
 ---
 

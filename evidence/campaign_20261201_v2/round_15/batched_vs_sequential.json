@@ -1,0 +1,53 @@
+{
+  "batch": 4,
+  "batched_digest": "a5d732ad5d3095a97ba784ffbf595e35bb5f0c420e141aecf42ec1d5499dafe6",
+  "batched_tags": [
+    "1dfa4dfe26b30e27",
+    "4e7be3cfd11d4bf8",
+    "ebeec6cdca4d8a11",
+    "4cae229d0b3918bb",
+    "ca2d84028d0c350a",
+    "e74e4a211ca305d9",
+    "19ba1f39ca187c03",
+    "e3a7f630765c07f5"
+  ],
+  "divergence_explained_by_row_coupling": true,
+  "items": 8,
+  "note": "batching is only equivalent when no rule couples rows, so a coupling rule forces per-item isolation in a batch",
+  "outputs_identical": false,
+  "row_coupling_in_stack": true,
+  "rules": 3,
+  "sandbox_any_failure": false,
+  "sandbox_outputs_identical": true,
+  "sandbox_parallel": {
+    "peak_concurrency": 8,
+    "wall_s": 1.028,
+    "workers": 10
+  },
+  "sandbox_sequential": {
+    "peak_concurrency": 1,
+    "wall_s": 3.994
+  },
+  "sandbox_speedup": 3.885,
+  "sandbox_worker_ids": [
+    "hermes-a01",
+    "hermes-a02",
+    "hermes-a03",
+    "hermes-a04",
+    "hermes-a05",
+    "hermes-b01",
+    "hermes-b02",
+    "hermes-b03"
+  ],
+  "sequential_digest": "36c446968862172f19ca4d9b412e2e62e9d8d10b3789cab88b2c20c07770176b",
+  "sequential_tags": [
+    "1dfa4dfe26b30e27",
+    "5381ae31f7ae45df",
+    "b86f68fc3de3cfce",
+    "f4c14a6136dad775",
+    "ca2d84028d0c350a",
+    "2d63ce2391af30d3",
+    "34d9d11a5bb74cd0",
+    "d77e272a2deb4b25"
+  ]
+}

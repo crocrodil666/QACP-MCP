@@ -1,0 +1,40 @@
+{"at": "2026-12-01T09:20:14Z", "event": "round_begin", "round_id": "round_01", "title": "Validate the invented benchmark, scorer and reference outputs"}
+{"event": "round_end", "metrics_hash": "24f67014af9341089ea520f586adb3fad046c283602fc6cd1afc028106778271", "round_id": "round_01", "status": "completed"}
+{"at": "2026-12-01T09:20:14Z", "event": "round_begin", "round_id": "round_02", "title": "Measure the fixed-rule and direct reference baselines"}
+{"event": "round_end", "metrics_hash": "fcfe5b325a789f1314cf4e7242ac56cb75c57519de75078a7f89d1c9df63f2eb", "round_id": "round_02", "status": "completed"}
+{"at": "2026-12-01T09:20:19Z", "event": "round_begin", "round_id": "round_03", "title": "Encode agents as bytes and transform their shared matrix"}
+{"event": "round_end", "metrics_hash": "8a13945e23019a971182e694c884ba14fba940a6caf30575593db6d8a8515ccb", "round_id": "round_03", "status": "completed"}
+{"at": "2026-12-01T09:20:19Z", "event": "round_begin", "round_id": "round_04", "title": "Compare dense and sparse agent-matrix computation"}
+{"event": "round_end", "metrics_hash": "380d3249aab528d26653a916c968b256d532346fc2ed0d2328022c75f7d5f07c", "round_id": "round_04", "status": "completed"}
+{"at": "2026-12-01T09:20:19Z", "event": "round_begin", "round_id": "round_05", "title": "Compare row-wise, column-wise and blocked transformations"}
+{"event": "round_end", "metrics_hash": "d41171032163467509137ce3c99b34ee5658af3344782f29e33ee4f410b427d1", "round_id": "round_05", "status": "completed"}
+{"at": "2026-12-01T09:20:19Z", "event": "round_begin", "round_id": "round_06", "title": "Test agent-to-agent transformations using local state updates"}
+{"event": "round_end", "metrics_hash": "68c7b6a1dce7ab2bc15d33f50fa1b895711ed3d5dffefbdeb99a5d684f3647a2", "round_id": "round_06", "status": "completed"}
+{"at": "2026-12-01T09:20:19Z", "event": "round_begin", "round_id": "round_07", "title": "Fuse agent states and compare with independent workers"}
+{"event": "round_end", "metrics_hash": "61005474fcc8df467d5f73925300d48f1e50171a7e6cadb43476888dc3bf9cf3", "round_id": "round_07", "status": "completed"}
+{"at": "2026-12-01T09:20:19Z", "event": "round_begin", "round_id": "round_08", "title": "Fuse rules proposed by the two model pools"}
+{"event": "round_end", "metrics_hash": "770ab24f1451d1fc87330aff1a9ce898b09140021c0c20952ddf51c288af252a", "round_id": "round_08", "status": "completed"}
+{"at": "2026-12-01T09:20:19Z", "event": "round_begin", "round_id": "round_09", "title": "Test constrained mutation of transformation rules"}
+{"event": "round_end", "metrics_hash": "5e9eafbdc87fd77f8e16b180d13b8053e419460a9c1c83daea85f36b01590647", "round_id": "round_09", "status": "completed"}
+{"at": "2026-12-01T09:20:20Z", "event": "round_begin", "round_id": "round_10", "title": "Test reversible computation with forward and inverse checks"}
+{"event": "round_end", "metrics_hash": "0a96835b28197f0232dfd38b0db602d3a93a420a8ccf6e553eab8171370ef61f", "round_id": "round_10", "status": "completed"}
+{"at": "2026-12-01T09:20:20Z", "event": "round_begin", "round_id": "round_11", "title": "Run agent state and rule edits through one typed interpreter"}
+{"event": "round_end", "metrics_hash": "c703ac1155567418081d5d90aa7c4732229006ffd31c4969a3d446462c754e25", "round_id": "round_11", "status": "completed"}
+{"at": "2026-12-01T09:20:20Z", "event": "round_begin", "round_id": "round_12", "title": "Apply validated self-coding patches during a running experiment"}
+{"event": "round_end", "metrics_hash": "00f33f3ff0ebf29f2d266ac17363ad45b63c8cb2abc870d77e526b34378ba9d5", "round_id": "round_12", "status": "completed"}
+{"at": "2026-12-01T09:20:20Z", "event": "round_begin", "round_id": "round_13", "title": "Test feedback-driven rule selection on development cases"}
+{"event": "round_end", "metrics_hash": "842f9355771d99c0250e58edd8dd819d5f6053f175ffe6a5b14fc333ed776844", "round_id": "round_13", "status": "completed"}
+{"at": "2026-12-01T09:20:20Z", "event": "round_begin", "round_id": "round_14", "title": "Compare collaborative and independent invention under equal budgets"}
+{"event": "round_end", "metrics_hash": "3fb2d51515a6af104692111ffc89834e4d18d106e261f08660400bb11c3bd191", "round_id": "round_14", "status": "completed"}
+{"at": "2026-12-01T09:20:20Z", "event": "round_begin", "round_id": "round_15", "title": "Compare batched parallel computation with a sequential control"}
+{"event": "round_end", "metrics_hash": "cf172d41d13d6aebd756ea00091b70fe67a4d413ad8e109ffc6527e0d5d77a88", "round_id": "round_15", "status": "completed"}
+{"at": "2026-12-01T09:20:25Z", "event": "round_begin", "round_id": "round_16", "title": "Test simulated entanglement with a matched classical control"}
+{"event": "round_end", "metrics_hash": "19836d05fced7e095f010e06c0fed8a47fd9e6abfc3661dc9b097263e11294bb", "round_id": "round_16", "status": "completed"}
+{"at": "2026-12-01T09:20:25Z", "event": "round_begin", "round_id": "round_17", "title": "Test simulated teleportation by measuring receiver-state fidelity"}
+{"event": "round_end", "metrics_hash": "7589d5bcb0b777686a398839af9db823693cf3c8560663015e5a7dbcb6ecf5a2", "round_id": "round_17", "status": "completed"}
+{"at": "2026-12-01T09:20:29Z", "event": "round_begin", "round_id": "round_18", "title": "Implement the leading method in two languages and compare outputs"}
+{"event": "round_end", "metrics_hash": "2dae6236c9170d44db79c379694a6ee64152078f177119cb274c44f2807e4257", "round_id": "round_18", "status": "completed"}
+{"at": "2026-12-01T09:20:30Z", "event": "round_begin", "round_id": "round_19", "title": "Remove one feature at a time from the strongest combined design"}
+{"event": "round_end", "metrics_hash": "74b073d4a9a57750b4ae09afcc1c3f1fa1c4d7278b7ca5d20d3d399e2010452f", "round_id": "round_19", "status": "completed"}
+{"at": "2026-12-01T09:20:30Z", "event": "round_begin", "round_id": "round_20", "title": "Freeze the leading method and reproduce it in a clean VM on fresh cases"}
+{"event": "round_end", "metrics_hash": "99c5bd0d2a3cbb057fdf86798877527785747b25db47ef8e8efc2cc5a9263ddd", "round_id": "round_20", "status": "completed"}

@@ -1,0 +1,33 @@
+{
+  "items": 4,
+  "languages": [
+    "python",
+    "javascript (node)"
+  ],
+  "languages_agree": true,
+  "node_available": true,
+  "node_digest": "fb66ce3ce29728fe28bf059c0e3490bdda35d820b4d2a4518f415f78657e12c8",
+  "node_exit": 0,
+  "node_peak_rss_mb": 33.6,
+  "node_policy_violations": [],
+  "node_tags": [
+    "893c1042f2a212b3",
+    "b9f1daa60c6ad662",
+    "3dc0eccd7cd0344b",
+    "da59ee8be1354d6c"
+  ],
+  "node_wall_s": 0.165,
+  "python_digest": "fb66ce3ce29728fe28bf059c0e3490bdda35d820b4d2a4518f415f78657e12c8",
+  "python_exit": 0,
+  "python_peak_rss_mb": 13.0,
+  "python_policy_violations": [],
+  "python_tags": [
+    "893c1042f2a212b3",
+    "b9f1daa60c6ad662",
+    "3dc0eccd7cd0344b",
+    "da59ee8be1354d6c"
+  ],
+  "python_wall_s": 0.383,
+  "rules": 4,
+  "stack_key": "dd940fb9a66a9b4c"
+}

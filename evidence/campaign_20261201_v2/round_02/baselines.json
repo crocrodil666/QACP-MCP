@@ -1,0 +1,61 @@
+{
+  "affine_error": 0.336144301,
+  "arms": {
+    "direct_reference_affine": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.336144301,
+      "ok": true,
+      "rows": 64,
+      "scored_rows": 64,
+      "stack_key": "c0129daf0eafbb01",
+      "stack_kinds": [
+        "affine"
+      ]
+    },
+    "fixed_rule_identity": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.335638787,
+      "ok": true,
+      "rows": 64,
+      "scored_rows": 64,
+      "stack_key": "4f53cda18c2baa0c",
+      "stack_kinds": []
+    },
+    "model_a_proposal": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.3265625,
+      "ok": true,
+      "rows": 64,
+      "scored_rows": 64,
+      "stack_key": "76cc9a71730f17f2",
+      "stack_kinds": [
+        "xor_prev_row",
+        "affine",
+        "permute"
+      ]
+    },
+    "model_b_proposal": {
+      "collision_rate": 0.0,
+      "exact_row_fraction": 0.0,
+      "mean_byte_error": 0.34754136,
+      "ok": true,
+      "rows": 64,
+      "scored_rows": 64,
+      "stack_key": "dd940fb9a66a9b4c",
+      "stack_kinds": [
+        "nibble_swap",
+        "rotl",
+        "affine",
+        "permute"
+      ]
+    }
+  },
+  "best_arm": "model_a_proposal",
+  "best_mean_byte_error": 0.3265625,
+  "dev_input_hash": "b0ed12a5f57d870a",
+  "identity_error": 0.335638787,
+  "test_input_hash": "fe60fc8368393588"
+}

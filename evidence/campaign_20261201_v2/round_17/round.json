@@ -1,0 +1,66 @@
+{
+  "artifacts": [
+    {
+      "bytes": 501,
+      "path": "round_17/simulated_teleportation.json",
+      "sha256": "1f2673b5ed9cd9b2dd8212b40164bc96a8e42cb2508c697406740554da8bb117"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_17",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:29Z",
+  "metrics": {
+    "backend": "cirq.Simulator",
+    "classical_control": {
+      "classical_bits": 1,
+      "fidelity": 0.625,
+      "protocol": "measure in the computational basis and re-prepare"
+    },
+    "command": "python -m app.campaign.runner --rounds round_17",
+    "exit_status": 0,
+    "expected_p_one": 0.25,
+    "kind": "simulation",
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "note": "simulated teleportation fidelity of the reduced receiver state",
+    "output_state_fidelity": 1.000000064,
+    "runner_wall_s": 1.664,
+    "sampled_p_one": 0.263672,
+    "seed": 171001,
+    "shots": 512,
+    "teleportation_beats_classical_control": true,
+    "theta_rad": 1.047197551,
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "7589d5bcb0b777686a398839af9db823693cf3c8560663015e5a7dbcb6ecf5a2",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "seed": 171001,
+      "shots": 512,
+      "theta": 1.0471975511965976
+    },
+    "expect_hash": "f78d5a768f70f10756cdf8f9123f60215dd801514bbbd1ce3089f522ef34652d",
+    "module": "app.campaign.rounds_ext",
+    "target": "round_17"
+  },
+  "round_id": "round_17",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:25Z",
+  "status": "completed",
+  "title": "Test simulated teleportation by measuring receiver-state fidelity",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

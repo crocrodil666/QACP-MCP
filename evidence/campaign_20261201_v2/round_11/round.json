@@ -1,0 +1,149 @@
+{
+  "artifacts": [
+    {
+      "bytes": 396,
+      "path": "round_11/typed_interpreter.json",
+      "sha256": "bf7561d9894673f3b6244a07dc75c78ec773c7b61c0c22ce8e7d1ee5c937e73d"
+    }
+  ],
+  "command": "python -m app.campaign.runner --rounds round_11",
+  "exit_status": 0,
+  "finished_at": "2026-12-01T09:20:20Z",
+  "metrics": {
+    "applied": 7,
+    "command": "python -m app.campaign.runner --rounds round_11",
+    "deterministic_across_runs": true,
+    "digest": "b50858bf88b769f58c0fae05dce843936f159df34958f9823e840da5349b79c4",
+    "exit_status": 0,
+    "models": {
+      "A": "deepseek-v4.1-flash:cloud",
+      "B": "mimo-v2.6-flash"
+    },
+    "op_kinds": [
+      "noop",
+      "rule.commit",
+      "state.apply_stack",
+      "state.permute_rows",
+      "state.set_byte"
+    ],
+    "ops": 8,
+    "rejected": 1,
+    "rule_version": 3,
+    "runner_wall_s": 0.045,
+    "seed": 111001,
+    "single_interpreter_covers_state_and_rules": true,
+    "worker_ids": [
+      "hermes-a01",
+      "hermes-b01"
+    ]
+  },
+  "metrics_hash": "c703ac1155567418081d5d90aa7c4732229006ffd31c4969a3d446462c754e25",
+  "models": {
+    "A": "deepseek-v4.1-flash:cloud",
+    "B": "mimo-v2.6-flash"
+  },
+  "note": "",
+  "replay": {
+    "args": {
+      "agents": 8,
+      "program": [
+        {
+          "author": "pool_a",
+          "op": "rule.commit",
+          "rule": {
+            "kind": "xor_prev_row",
+            "params": {
+              "offset": 1
+            }
+          }
+        },
+        {
+          "author": "pool_a",
+          "op": "rule.commit",
+          "rule": {
+            "kind": "affine",
+            "params": {
+              "a": 1,
+              "c": 0
+            }
+          }
+        },
+        {
+          "author": "pool_a",
+          "op": "rule.commit",
+          "rule": {
+            "kind": "permute",
+            "params": {
+              "perm": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "op": "state.apply_stack",
+          "rule_ids": [
+            "rule_0001",
+            "rule_0002",
+            "rule_0003"
+          ]
+        },
+        {
+          "cell": 3,
+          "op": "state.set_byte",
+          "row": 0,
+          "value": 77
+        },
+        {
+          "op": "state.permute_rows",
+          "order": [
+            3,
+            2,
+            1,
+            0,
+            7,
+            6,
+            5,
+            4
+          ]
+        },
+        {
+          "author": "pool_a",
+          "note": "deliberately invalid: even multiplier",
+          "op": "rule.commit",
+          "rule": {
+            "kind": "affine",
+            "params": {
+              "a": 4,
+              "c": 1
+            }
+          }
+        },
+        {
+          "op": "noop"
+        }
+      ],
+      "seed": 111001
+    },
+    "expect_hash": "3044645a5b89ca6872f0ad844bdff84867bfb05792c464e0e3effcd169b4b46d",
+    "module": "app.campaign.rounds_ext",
+    "target": "round_11"
+  },
+  "round_id": "round_11",
+  "seeds": {},
+  "started_at": "2026-12-01T09:20:20Z",
+  "status": "completed",
+  "title": "Run agent state and rule edits through one typed interpreter",
+  "verdict": "pending",
+  "workers": [
+    "hermes-a01",
+    "hermes-b01"
+  ]
+}

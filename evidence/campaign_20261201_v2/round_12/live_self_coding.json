@@ -1,0 +1,55 @@
+{
+  "boundaries": [
+    {
+      "applied": 4,
+      "digest": "3fa7d389cca87e4a",
+      "queued": 0,
+      "rule_version": 4,
+      "step": 1
+    },
+    {
+      "applied": 0,
+      "digest": "3fa7d389cca87e4a",
+      "queued": 0,
+      "rule_version": 4,
+      "step": 2
+    },
+    {
+      "applied": 2,
+      "digest": "733083d65c492600",
+      "queued": 2,
+      "rule_version": 5,
+      "step": 3
+    },
+    {
+      "applied": 0,
+      "digest": "733083d65c492600",
+      "queued": 0,
+      "rule_version": 5,
+      "step": 4
+    },
+    {
+      "applied": 0,
+      "digest": "733083d65c492600",
+      "queued": 0,
+      "rule_version": 5,
+      "step": 5
+    },
+    {
+      "applied": 0,
+      "digest": "733083d65c492600",
+      "queued": 0,
+      "rule_version": 5,
+      "step": 6
+    }
+  ],
+  "digest_changed_after_patch": true,
+  "final_digest": "733083d65c492600e3715c21554ba6b6374b9e29f588ac7cf3b9db684fef6d27",
+  "final_rule_version": 5,
+  "patch_applied_at_deterministic_boundary": true,
+  "patch_ops": 2,
+  "patch_queued_at": 3,
+  "rejected_ops": 0,
+  "seed": 121001,
+  "steps": 6
+}

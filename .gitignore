@@ -10,3 +10,7 @@ artifacts/
 *.sqlite3-wal
 *.sqlite3-shm
 /_*
+# superseded campaign runs (kept locally, not in history)
+/evidence/smoke_test/
+/evidence/campaign_20261201/
+

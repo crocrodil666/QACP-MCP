@@ -1,0 +1,23 @@
+{
+  "dev_input_hash": "d2288d55b5cb0b0c",
+  "error_monotone_nonincreasing": true,
+  "feedback_is_measured_error": true,
+  "gain": 0.5,
+  "steps_run": 2,
+  "trajectory": [
+    {
+      "chosen": "pool_a",
+      "control_signal": 0.170951,
+      "error": 0.341901552,
+      "step": 0
+    },
+    {
+      "chosen": "pool_a",
+      "control_signal": 0.170951,
+      "error": 0.341901552,
+      "step": 1
+    }
+  ],
+  "winner": "pool_a",
+  "winner_error": 0.341901552
+}
