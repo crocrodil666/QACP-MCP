@@ -211,7 +211,7 @@ access.
 | Plugin published | `plugin_qacp_power`, public, URL `https://qacp-mcp.onrender.com/mcp`, seeded in the lab repo |
 | Plugin installed | `downloads: 1`, `paid: true`, 0.017 TOR to the collector wallet |
 | Public discovery | `disc_qacp_benchmark` (lab, seeded), durable mirror `disc_7d82aa389453` (`reproduced`) |
-| Lab bridge (`MCP_URL`) | points at this service; `ping`, `getHealth`, `askCaptain` resolve through the compatibility aliases |
+| Lab bridge (`MCP_URL`) | the lab's bridge is still pointed at `qacb-mcp`; the QACP listing carries its own absolute URL. `/mcp` answers the lab's `ping`, `getHealth` and `askCaptain` names if the bridge is pointed here |
 | GitHub collaborator | `OneNessTORBlockchain` on `crocrodil666/QACP-MCP` |
 
 The public discovery is a negative result, reported as such: two identical seeded

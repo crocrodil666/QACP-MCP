@@ -9,10 +9,11 @@
 > `https://quantumagenticcyberneticlab.onrender.com` as
 > `Quantum Agentic Cybernetic Power (QACP)` (`plugin_qacp_power`, seeded from the
 > lab repository so it survives restarts) and the first public discovery
-> (`disc_qacp_benchmark`) is on the lab Discovery Board. The lab's `MCP_URL`
-> already points at this service, and `/mcp` answers the lab's legacy bridge
-> names (`ping`, `getHealth`, `askCaptain`) as well as the 62-tool catalog. See
-> `docs/DELIVERY-REPORT.md` and `docs/EVIDENCE.md`.
+> (`disc_qacp_benchmark`) is on the lab Discovery Board. The plugin entry carries
+> this service's absolute `/mcp` URL, and `/mcp` also answers the lab's legacy
+> bridge names (`ping`, `getHealth`, `askCaptain`) alongside the 62-tool catalog,
+> so a lab bridge pointed at this deployment works without a translation layer.
+> See `docs/DELIVERY-REPORT.md` and `docs/EVIDENCE.md`.
 
 **Publisher:** OneNess Technologies
 **Slug:** `quantum-agentic-cybernetic-power`

@@ -24,7 +24,7 @@ Live service: https://qacp-mcp.onrender.com
 | Live 60-tool smoke (`tests/smoke_all_tools.py --url`) | **60/60 PASS** against the deployed URL |
 | Live `scripts/verify_live.py` | **PASS** in 13.4 s (live IESO 8,784 rows, live NASA POWER, SSE, persistence read-back) |
 | First public discovery | `disc_qacp_benchmark` on the lab board (seeded), mirrored from durable `disc_7d82aa389453` |
-| Lab bridge compatibility | the lab's `MCP_URL` points here; `ping`, `getHealth`, `askCaptain` resolve as aliases without changing the 62-tool catalog |
+| Lab bridge compatibility | `/mcp` resolves the lab's `ping`, `getHealth` and `askCaptain` names without changing the 62-tool catalog (verified locally and against the deployment); the lab's own `MCP_URL` is still `qacb-mcp` |
 
 The original blocker was external to the code: the first Render workspace
 (`tea-da93b7hf2nfc73e599sg`) reported its billing as suspended (`402` for every
@@ -194,10 +194,12 @@ public, URL `https://qacp-mcp.onrender.com/mcp`); a separate live publish return
 201 and a live install returned 200 with `downloads: 1`, `paid: true` (0.017 TOR
 to `TOR1os3f7vcw4n3clhd2twdf6rbffvsjxofuonion`). `GET /api/plugins` lists
 `plugin_qacb_official` (biotech) and `plugin_qacp_power`; `GET /api/discoveries/all`
-lists `disc_qacp_benchmark` (public) and the seeded `disc_seed_01`. The lab's
-`MCP_URL` is `https://qacp-mcp.onrender.com`, so its "Ping MCP" and "Run
-getHealth" probes and its `askCaptain` chat fallback are answered through the
-compatibility aliases added in `app/http_server.py`.
+lists `disc_qacp_benchmark` (public) and the seeded `disc_seed_01`. The lab's own
+`MCP_URL` is `https://qacb-mcp.onrender.com` (biotech), so its "Ping MCP" and "Run
+getHealth" probes answer from that service; pointing `MCP_URL` at
+`https://qacp-mcp.onrender.com` works too, because `/mcp` accepts the same
+`ping`, `getHealth` and `askCaptain` names through the compatibility aliases in
+`app/http_server.py` (verified locally and against the deployment).
 
 **Repository access:** `OneNessTORBlockchain` is listed as a collaborator on
 `crocrodil666/QACP-MCP`. A repository with the same name cannot be created
