@@ -1,0 +1,6 @@
+{
+  "input_w": 1000,
+  "output_w": 300,
+  "loss_w": 680,
+  "stored_delta_w": 20
+}

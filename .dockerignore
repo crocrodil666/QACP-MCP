@@ -1,0 +1,15 @@
+.git
+.gitignore
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+data/
+artifacts/
+.env
+*.sqlite3
+_smoke*.out
+_demo*.out
+_b*.txt
+_b0005_head.txt

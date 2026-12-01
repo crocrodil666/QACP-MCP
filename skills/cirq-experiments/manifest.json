@@ -1,0 +1,19 @@
+{
+  "name": "cirq-experiments",
+  "slug": "cirq-experiments",
+  "version": "1.0.0",
+  "description": "Bell-state simulation with an exact state fidelity.",
+  "category": "quantum",
+  "inputs": {
+    "shots": "int",
+    "seed": "int"
+  },
+  "outputs": {
+    "counts": "dict",
+    "state_fidelity": "float"
+  },
+  "license": "proprietary (OneNess Technologies)",
+  "entry": "skill.py",
+  "tests": "test_skill.py",
+  "example": "example.json"
+}

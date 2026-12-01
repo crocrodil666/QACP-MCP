@@ -1,0 +1,49 @@
+{
+  "name": "Quantum Agentic Cybernetic Power",
+  "slug": "quantum-agentic-cybernetic-power",
+  "publisher": "OneNess Technologies",
+  "version": "1.0.0",
+  "description": "An energy research lab powered by Hermes, DeepSeek Flash, and Cirq. Explore electricity grids, batteries, solar, wireless power, and atomic and nuclear energy evidence. Run reproducible experiments and track findings on a Discovery Board.",
+  "base_url": "https://qacp-mcp.onrender.com",
+  "url": "https://qacp-mcp.onrender.com/mcp",
+  "mcp_endpoint": "https://qacp-mcp.onrender.com/mcp",
+  "health_endpoint": "https://qacp-mcp.onrender.com/healthz",
+  "transport": "streamable-http",
+  "protocol": "2025-06-18",
+  "auth": {
+    "type": "bearer-optional",
+    "note": "Public read-only tools are reachable without a header so the QAC Lab chat-bridge can install the plugin. Send Authorization: Bearer $MCP_AUTH_TOKEN to use the authenticated path on a private deployment.",
+    "header": "Authorization: Bearer <MCP_AUTH_TOKEN>"
+  },
+  "tools": 62,
+  "categories": ["grid", "renewables", "batteries", "nuclear", "atomic", "wireless-power", "quantum", "agents", "runs", "discovery-board"],
+  "skills": 8,
+  "logo": "",
+  "tor_wallet": "TOR1os3f7vcw4n3clhd2twdf6rbffvsjxofuonion",
+  "public": true,
+  "license": "Proprietary - OneNess Technologies",
+  "homepage": "https://github.com/crocrodil666/QACP-MCP",
+  "support": "bspgrowtech@gmail.com",
+  "data_sources": [
+    "Ontario IESO public hourly demand",
+    "NASA POWER solar and meteorological API",
+    "NASA PCoE battery aging data",
+    "Sandia ESS publications",
+    "IAEA LiveChart and PRIS published statistics",
+    "NIST Atomic Spectra Database",
+    "OSTI/ORNL wireless-power literature",
+    "U.S. EIA bulk electricity (optional API key)"
+  ],
+  "features": [
+    "60 required MCP tools + ask_hermes + get_server_info",
+    "Structured chart data with labels, units, values and uncertainty",
+    "Durable Discovery Board (SQLite on a Render disk)",
+    "Seeded reproducible Cirq benchmark with classical and agent-fusion baselines",
+    "Versioned Hermes skills with isolated validation, install approval and rollback",
+    "Provenance, licenses, checksums, timezone and measured/modeled/forecast labels"
+  ],
+  "install": {
+    "marketplace": "Publish this manifest in the QAC Lab Plugins directory (public=true), pointing url at the /mcp endpoint.",
+    "qac_lab_api": "POST https://qacc-chatbox.onrender.com/api/plugins with X-Session-Token and {name, description, url, tor_wallet, public}"
+  }
+}

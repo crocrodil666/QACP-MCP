@@ -1,0 +1,21 @@
+{
+  "name": "thermodynamics",
+  "slug": "thermodynamics",
+  "version": "1.0.0",
+  "description": "Close a steady energy balance and report the residual.",
+  "category": "thermal",
+  "inputs": {
+    "input_w": "float",
+    "output_w": "float",
+    "loss_w": "float",
+    "stored_delta_w": "float"
+  },
+  "outputs": {
+    "residual_w": "float",
+    "closed": "bool"
+  },
+  "license": "proprietary (OneNess Technologies)",
+  "entry": "skill.py",
+  "tests": "test_skill.py",
+  "example": "example.json"
+}

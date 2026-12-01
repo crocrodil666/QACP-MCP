@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: qacp-mcp
+    runtime: docker
+    plan: starter          # $7/month web service
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    disk:
+      name: qacp-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: DATA_DIR
+        value: /var/data
+      - key: PUBLIC_BASE_URL
+        value: https://qacp-mcp.onrender.com
+      - key: DEEPSEEK_MODEL
+        value: deepseek-flash
+      - key: DEEPSEEK_BASE_URL
+        value: https://api.deepseek.com
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: MCP_AUTH_TOKEN
+        sync: false
+      - key: MCP_ALLOW_ANONYMOUS
+        value: "true"
+      - key: EIA_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.9

@@ -1,0 +1,19 @@
+{
+  "name": "electrochemistry",
+  "slug": "electrochemistry",
+  "version": "1.0.0",
+  "description": "Fit a sqrt-time capacity fade and estimate 80% cycle life.",
+  "category": "battery",
+  "inputs": {
+    "cycles": "list[float]",
+    "capacity_ah": "list[float]"
+  },
+  "outputs": {
+    "cycle_life_80pct": "float",
+    "rmse": "float"
+  },
+  "license": "proprietary (OneNess Technologies)",
+  "entry": "skill.py",
+  "tests": "test_skill.py",
+  "example": "example.json"
+}

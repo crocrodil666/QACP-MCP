@@ -1,0 +1,22 @@
+{
+  "name": "wireless-power",
+  "slug": "wireless-power",
+  "version": "1.0.0",
+  "description": "Two-coil inductive link efficiency from an equivalent circuit.",
+  "category": "wireless",
+  "inputs": {
+    "k": "float",
+    "freq_hz": "float",
+    "l_h": "float",
+    "r_ohm": "float",
+    "rload_ohm": "float"
+  },
+  "outputs": {
+    "efficiency": "float",
+    "output_w": "float"
+  },
+  "license": "proprietary (OneNess Technologies)",
+  "entry": "skill.py",
+  "tests": "test_skill.py",
+  "example": "example.json"
+}

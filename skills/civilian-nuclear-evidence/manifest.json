@@ -1,0 +1,20 @@
+{
+  "name": "civilian-nuclear-evidence",
+  "slug": "civilian-nuclear-evidence",
+  "version": "1.0.0",
+  "description": "Capacity factor and thermal energy from published nuclear generation.",
+  "category": "nuclear",
+  "inputs": {
+    "generation_twh": "float",
+    "capacity_gw": "float",
+    "year_hours": "float"
+  },
+  "outputs": {
+    "capacity_factor": "float",
+    "thermal_energy_pj": "float"
+  },
+  "license": "proprietary (OneNess Technologies)",
+  "entry": "skill.py",
+  "tests": "test_skill.py",
+  "example": "example.json"
+}

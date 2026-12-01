@@ -1,0 +1,20 @@
+{
+  "name": "renewable-generation",
+  "slug": "renewable-generation",
+  "version": "1.0.0",
+  "description": "PV output from irradiance with a temperature derate.",
+  "category": "renewables",
+  "inputs": {
+    "capacity_kw": "float",
+    "irradiance_wm2": "list[float]",
+    "temp_c": "list[float]"
+  },
+  "outputs": {
+    "energy_mwh": "float",
+    "capacity_factor": "float"
+  },
+  "license": "proprietary (OneNess Technologies)",
+  "entry": "skill.py",
+  "tests": "test_skill.py",
+  "example": "example.json"
+}

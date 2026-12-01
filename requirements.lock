@@ -1,0 +1,26 @@
+# Fully pinned dependency lockfile for the QACP MCP server.
+# Generated from the verified local environment (Python 3.11.9); mirrors
+# requirements.txt for the direct dependencies and pins the transitive core.
+mcp==1.29.0
+cirq-core==1.7.0
+fastapi==0.141.1
+uvicorn==0.32.1
+httpx==0.28.1
+pydantic==2.13.5
+pydantic-core==2.46.2
+numpy==2.4.6
+scipy==1.17.1
+python-dotenv==1.2.3
+pytest==8.3.4
+anyio==4.9.0
+h11==0.16.0
+httpcore==1.0.9
+starlette==0.46.2
+typing-extensions==4.14.1
+duet==0.2.9
+sympy==1.14.0
+networkx==3.5
+pandas==2.3.3
+sortedcontainers==2.4.0
+tqdm==4.67.1
+matplotlib==3.10.6

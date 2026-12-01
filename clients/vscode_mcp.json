@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "qacp": {
+      "type": "http",
+      "url": "https://qacp-mcp.onrender.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:MCP_AUTH_TOKEN}"
+      }
+    }
+  }
+}

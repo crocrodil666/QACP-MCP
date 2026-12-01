@@ -1,0 +1,12 @@
+# QACP MCP server runtime dependencies (Python 3.11)
+# Exact pins: this file is the lockfile used by Docker and Render.
+mcp==1.29.0
+cirq-core==1.7.0
+fastapi==0.141.1
+uvicorn==0.32.1
+httpx==0.28.1
+pydantic==2.13.5
+numpy==2.4.6
+scipy==1.17.1
+python-dotenv==1.2.3
+pytest==8.3.4

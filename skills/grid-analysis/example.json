@@ -1,0 +1,17 @@
+{
+  "load_mw": [
+    100,
+    120,
+    90,
+    80
+  ],
+  "generation_mw": [
+    0,
+    60,
+    140,
+    20
+  ],
+  "battery_mwh": 200,
+  "battery_mw": 50,
+  "rte": 0.9
+}

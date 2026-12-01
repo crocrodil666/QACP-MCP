@@ -1,0 +1,19 @@
+{
+  "name": "spectroscopy",
+  "slug": "spectroscopy",
+  "version": "1.0.0",
+  "description": "Hydrogen transition wavelength from the Rydberg formula.",
+  "category": "atomic",
+  "inputs": {
+    "n_lower": "int",
+    "n_upper": "int"
+  },
+  "outputs": {
+    "wavelength_nm": "float",
+    "energy_ev": "float"
+  },
+  "license": "proprietary (OneNess Technologies)",
+  "entry": "skill.py",
+  "tests": "test_skill.py",
+  "example": "example.json"
+}

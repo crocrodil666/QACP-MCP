@@ -1,0 +1,23 @@
+{
+  "name": "grid-analysis",
+  "slug": "grid-analysis",
+  "version": "1.0.0",
+  "description": "Storage dispatch screen for a load and generation series.",
+  "category": "grid",
+  "inputs": {
+    "load_mw": "list[float]",
+    "generation_mw": "list[float]",
+    "battery_mwh": "float",
+    "battery_mw": "float",
+    "rte": "float"
+  },
+  "outputs": {
+    "unmet_mwh": "float",
+    "delivered_mwh": "float",
+    "peak_mw": "float"
+  },
+  "license": "proprietary (OneNess Technologies)",
+  "entry": "skill.py",
+  "tests": "test_skill.py",
+  "example": "example.json"
+}
