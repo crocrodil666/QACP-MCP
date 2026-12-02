@@ -64,7 +64,7 @@ def chat(message: str, system: str = "", max_tokens: int = 0, temperature: float
             "model": model,
             "messages": [{"role": "system", "content": system or SYSTEM_PROMPT},
                          {"role": "user", "content": message}],
-            "max_tokens": max_tokens or SETTINGS.request_token_budget,
+            "max_tokens": max(max_tokens or SETTINGS.request_token_budget, 256),
             "temperature": temperature,
             "stream": False,
         }
