@@ -179,7 +179,7 @@ def healthz() -> dict[str, Any]:
     return {
         "ok": True, "service": SERVER_NAME, "title": SERVER_TITLE, "version": SERVER_VERSION,
         "publisher": "OneNess Technologies", "tools": len(TOOLS),
-        "deepseek": MODEL_INFO["configured"], "model": SETTINGS.deepseek_model,
+        "model_configured": MODEL_INFO["configured"], "model": SETTINGS.ollama_model,
         "mcp": "/mcp", "public_base_url": SETTINGS.public_base_url,
         "storage": st,
         "auth": "bearer supported; anonymous allowed" if SETTINGS.allow_anonymous else "bearer required",

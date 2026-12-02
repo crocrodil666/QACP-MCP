@@ -19,11 +19,17 @@ services:
         value: /var/data
       - key: PUBLIC_BASE_URL
         value: https://qacp-mcp.onrender.com
-      - key: DEEPSEEK_MODEL
-        value: deepseek-flash
-      - key: DEEPSEEK_BASE_URL
-        value: https://api.deepseek.com
-      - key: DEEPSEEK_API_KEY
+      - key: OLLAMA_BASE_URL
+        value: https://ollama.com
+      - key: OLLAMA_MODEL
+        value: deepseek-v4.1-flash:cloud
+      - key: OLLAMA_FALLBACK_MODEL
+        value: glm-5.3-flash:cloud
+      - key: MODEL_A
+        value: deepseek-v4.1-flash:cloud
+      - key: MODEL_B
+        value: glm-5.3-flash:cloud
+      - key: OLLAMA_API_KEY
         sync: false
       - key: MCP_AUTH_TOKEN
         sync: false

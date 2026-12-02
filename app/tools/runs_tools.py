@@ -137,7 +137,7 @@ def search_discoveries(query: str = "", category: str = "", status: str = "",
                warnings=["local records only; conflicting evidence is surfaced for review, not auto-resolved"])
 
 
-@tool("ask_hermes", "Ask Hermes (DeepSeek Flash) a research question. Credentials stay server-side.",
+@tool("ask_hermes", "Ask Hermes (Ollama Cloud) a research question. Credentials stay server-side.",
       ("hermes", "llm"))
 def ask_hermes(question: str, context: str = "", max_tokens: int = 700) -> dict[str, Any]:
     res = hermes.chat(question if not context else f"{question}\n\nContext:\n{context}",

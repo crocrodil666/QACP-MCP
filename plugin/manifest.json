@@ -3,7 +3,7 @@
   "slug": "quantum-agentic-cybernetic-power",
   "publisher": "OneNess Technologies",
   "version": "1.0.0",
-  "description": "An energy research lab powered by Hermes, DeepSeek Flash, and Cirq. Explore electricity grids, batteries, solar, wireless power, and atomic and nuclear energy evidence. Run reproducible experiments and track findings on a Discovery Board.",
+  "description": "An energy research lab powered by Hermes, an Ollama Cloud reasoning core, and Cirq. Explore electricity grids, batteries, solar, wireless power, and atomic and nuclear energy evidence. Run reproducible experiments and track findings on a Discovery Board.",
   "base_url": "https://qacp-mcp.onrender.com",
   "url": "https://qacp-mcp.onrender.com/mcp",
   "mcp_endpoint": "https://qacp-mcp.onrender.com/mcp",

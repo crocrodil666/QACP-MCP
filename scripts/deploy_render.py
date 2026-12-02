@@ -1,7 +1,7 @@
 """Create/update the QACP Render web service via the Render API.
 
     python scripts/deploy_render.py --owner tea-... --repo https://github.com/... \
-        --name qacp-mcp --deepseek-key sk-... --auth-token <random>
+        --name qacp-mcp --ollama-key 0123...abcdef --auth-token <random>
 
 The API key is read from RENDER_API_KEY (never hard-coded). Writes
 artifacts/render_deploy.json.
@@ -30,9 +30,10 @@ def main() -> int:
     ap.add_argument("--plan", default="starter")
     ap.add_argument("--region", default="oregon")
     ap.add_argument("--public-base-url", default="https://qacp-mcp.onrender.com")
-    ap.add_argument("--deepseek-key", default="")
-    ap.add_argument("--deepseek-model", default="deepseek-flash")
-    ap.add_argument("--deepseek-base-url", default="https://api.deepseek.com")
+    ap.add_argument("--ollama-key", default="")
+    ap.add_argument("--ollama-model", default="deepseek-v4.1-flash:cloud")
+    ap.add_argument("--ollama-fallback-model", default="glm-5.3-flash:cloud")
+    ap.add_argument("--ollama-base-url", default="https://ollama.com")
     ap.add_argument("--auth-token", default="")
     ap.add_argument("--eia-key", default="")
     ap.add_argument("--disk-gb", type=int, default=1)
@@ -49,14 +50,15 @@ def main() -> int:
         {"key": "PORT", "value": "8000"},
         {"key": "DATA_DIR", "value": "/var/data"},
         {"key": "PUBLIC_BASE_URL", "value": a.public_base_url},
-        {"key": "DEEPSEEK_MODEL", "value": a.deepseek_model},
-        {"key": "DEEPSEEK_BASE_URL", "value": a.deepseek_base_url},
+        {"key": "OLLAMA_MODEL", "value": a.ollama_model},
+        {"key": "OLLAMA_FALLBACK_MODEL", "value": a.ollama_fallback_model},
+        {"key": "OLLAMA_BASE_URL", "value": a.ollama_base_url},
         {"key": "MCP_ALLOW_ANONYMOUS", "value": "true"},
         {"key": "PYTHON_VERSION", "value": "3.11.9"},
         {"key": "MCP_AUTH_TOKEN", "value": token},
     ]
-    if a.deepseek_key:
-        env_vars.append({"key": "DEEPSEEK_API_KEY", "value": a.deepseek_key})
+    if a.ollama_key:
+        env_vars.append({"key": "OLLAMA_API_KEY", "value": a.ollama_key})
     if a.eia_key:
         env_vars.append({"key": "EIA_API_KEY", "value": a.eia_key})
 

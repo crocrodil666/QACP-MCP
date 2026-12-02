@@ -34,6 +34,23 @@ def _bool(name: str, default: bool) -> bool:
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
+def _ollama_root() -> str:
+    """Ollama Cloud endpoint root, whichever shape ``OLLAMA_BASE_URL`` was given.
+
+    Accepts ``https://ollama.com``, ``https://ollama.com/v1`` or
+    ``https://ollama.com/api``; the root is what both the OpenAI-compatible chat
+    path and the campaign ``/api/chat`` path build on.
+    """
+    raw = (os.environ.get("OLLAMA_BASE_URL") or "https://ollama.com").strip().rstrip("/")
+    if not raw.lower().startswith(("http://", "https://")):
+        raw = "https://" + raw
+    for suffix in ("/v1/chat/completions", "/api/chat", "/chat/completions", "/v1", "/api"):
+        if raw.endswith(suffix):
+            raw = raw[: -len(suffix)]
+            break
+    return raw.rstrip("/") or "https://ollama.com"
+
+
 @dataclass(frozen=True)
 class Settings:
     port: int = int(os.environ.get("PORT", "8000"))
@@ -41,9 +58,11 @@ class Settings:
     public_base_url: str = os.environ.get("PUBLIC_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
     mcp_auth_token: str = os.environ.get("MCP_AUTH_TOKEN", "").strip()
     allow_anonymous: bool = _bool("MCP_ALLOW_ANONYMOUS", True)
-    deepseek_api_key: str = os.environ.get("DEEPSEEK_API_KEY", "").strip()
-    deepseek_model: str = os.environ.get("DEEPSEEK_MODEL", "deepseek-flash").strip()
-    deepseek_base_url: str = os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
+    ollama_api_key: str = os.environ.get("OLLAMA_API_KEY", "").strip()
+    ollama_model: str = os.environ.get("OLLAMA_MODEL", "deepseek-v4.1-flash:cloud").strip()
+    ollama_fallback_model: str = os.environ.get(
+        "OLLAMA_FALLBACK_MODEL", "glm-5.3-flash:cloud").strip()
+    ollama_base_url: str = _ollama_root()
     eia_api_key: str = os.environ.get("EIA_API_KEY", "").strip()
     pris_user: str = os.environ.get("PRIS_USER", "").strip()
     pris_password: str = os.environ.get("PRIS_PASSWORD", "").strip()
@@ -74,10 +93,11 @@ SETTINGS = Settings()
 
 # Model identifiers are discoverable but never the credentials.
 MODEL_INFO = {
-    "provider": "DeepSeek",
-    "model": SETTINGS.deepseek_model,
+    "provider": "Ollama Cloud",
+    "model": SETTINGS.ollama_model,
+    "fallback": SETTINGS.ollama_fallback_model,
     "role": "Hermes planner / skill author",
-    "configured": bool(SETTINGS.deepseek_api_key),
+    "configured": bool(SETTINGS.ollama_api_key),
 }
 
 DATA_LICENSES = {

@@ -152,5 +152,5 @@ def server_instructions() -> str:
         "literature, Cirq simulations and a durable Discovery Board. "
         "Recommended flow: get_data_provenance -> a data tool -> an analysis tool -> record_discovery. "
         "Every result carries provenance and labels measured, modeled, forecast or simulated values. "
-        f"Hermes/DeepSeek is {configured}. Never invent measurements."
+        f"Hermes (Ollama Cloud) is {configured}. Never invent measurements."
     )

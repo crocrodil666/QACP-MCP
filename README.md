@@ -24,7 +24,7 @@
 An energy research lab exposed as a standalone MCP server and an installable
 QAC Lab marketplace plugin. It imports real public data, runs reproducible
 simulations, and records findings with provenance on a durable Discovery Board.
-Hermes (DeepSeek Flash) plans, drafts skills and proposes follow-ups; it never
+Hermes (Ollama Cloud: primary `deepseek-v4.1-flash:cloud`, fallback `glm-5.3-flash:cloud`) plans, drafts skills and proposes follow-ups; it never
 invents measurements.
 
 ---
@@ -204,9 +204,10 @@ the Render disk, so entries survive restarts.
 | `PUBLIC_BASE_URL` | yes (deployed) | public origin, e.g. `https://qacp-mcp.onrender.com` |
 | `PORT` | Render sets it | bind port; the server listens on `0.0.0.0` |
 | `DATA_DIR` | recommended | durable SQLite + snapshot directory (`/var/data` on Render) |
-| `DEEPSEEK_API_KEY` | for live Hermes | kept server-side |
-| `DEEPSEEK_MODEL` | no | defaults to `deepseek-flash` |
-| `DEEPSEEK_BASE_URL` | no | defaults to `https://api.deepseek.com` |
+| `OLLAMA_API_KEY` | for live Hermes | kept server-side |
+| `OLLAMA_MODEL` | no | defaults to `deepseek-v4.1-flash:cloud` |
+| `OLLAMA_FALLBACK_MODEL` | no | defaults to `glm-5.3-flash:cloud` |
+| `OLLAMA_BASE_URL` | no | defaults to `https://ollama.com` |
 | `MCP_AUTH_TOKEN` | no | enables bearer authentication |
 | `MCP_ALLOW_ANONYMOUS` | no | default `true` so the QAC chat-bridge can install the plugin |
 | `EIA_API_KEY` | no | optional EIA v2 adapter |
@@ -291,7 +292,7 @@ $reg=Invoke-RestMethod "$base/api/auth/register" -Method Post -ContentType 'appl
 $H=@{'X-Session-Token'=$reg.token}
 $body=@{
   name='Quantum Agentic Cybernetic Power (QACP)'
-  description='An energy research lab powered by Hermes, DeepSeek Flash, and Cirq...'
+  description='An energy research lab powered by Hermes, an Ollama Cloud reasoning core, and Cirq...'
   url='https://qacp-mcp.onrender.com/mcp'
   logo=''
   tor_wallet='TOR1os3f7vcw4n3clhd2twdf6rbffvsjxofuonion'

@@ -1,8 +1,10 @@
-"""Hermes: the lab orchestrator backed by DeepSeek Flash.
+"""Hermes: the lab orchestrator backed by the Ollama Cloud reasoning core.
 
-Credentials never leave the server. When DEEPSEEK_API_KEY is absent (or the
-provider is unreachable) Hermes falls back to a deterministic offline mode that
-never fabricates measurements.
+Credentials never leave the server. The primary model is
+``deepseek-v4.1-flash:cloud`` and ``glm-5.3-flash:cloud`` answers when the
+primary is unavailable. When no key is present (or both models are unreachable)
+Hermes falls back to a deterministic offline mode that never fabricates
+measurements.
 """
 from __future__ import annotations
 
@@ -25,15 +27,24 @@ SYSTEM_PROMPT = (
 
 
 def configured() -> bool:
-    return bool(SETTINGS.deepseek_api_key)
+    return bool(SETTINGS.ollama_api_key)
+
+
+def _models() -> list[str]:
+    out: list[str] = []
+    for name in (SETTINGS.ollama_model, SETTINGS.ollama_fallback_model):
+        name = (name or "").strip()
+        if name and name not in out:
+            out.append(name)
+    return out
 
 
 def _offline(message: str, reason: str) -> dict[str, Any]:
     return {
-        "ok": True, "source": "hermes-offline", "model": SETTINGS.deepseek_model,
+        "ok": True, "source": "hermes-offline", "model": SETTINGS.ollama_model,
         "text": (f"Hermes offline ({reason}). Request noted: {message.strip()[:280]}. "
                  "No measurement or citation is invented in offline mode. Configure "
-                 "DEEPSEEK_API_KEY to enable the DeepSeek Flash planner."),
+                 "OLLAMA_API_KEY to enable the Ollama Cloud planner."),
         "note": "deterministic offline fallback; no model call was made",
     }
 
@@ -42,37 +53,43 @@ def chat(message: str, system: str = "", max_tokens: int = 0, temperature: float
     if not message.strip():
         raise ValueError("message must not be empty")
     if not configured():
-        return _offline(message, "DEEPSEEK_API_KEY not set")
-    url = SETTINGS.deepseek_base_url + "/chat/completions"
-    payload = {
-        "model": SETTINGS.deepseek_model,
-        "messages": [{"role": "system", "content": system or SYSTEM_PROMPT},
-                     {"role": "user", "content": message}],
-        "max_tokens": max_tokens or SETTINGS.request_token_budget,
-        "temperature": temperature,
-        "thinking": {"type": "disabled"},
-        "stream": False,
-    }
-    try:
-        with httpx.Client(timeout=60) as client:
-            r = client.post(url, json=payload, headers={
-                "Authorization": f"Bearer {SETTINGS.deepseek_api_key}",
-                "Content-Type": "application/json", "User-Agent": USER_AGENT})
-        if r.status_code >= 400:
-            return _offline(message, f"provider HTTP {r.status_code}")
-        data = r.json()
-        text = (data.get("choices") or [{}])[0].get("message", {}).get("content") or ""
-        if not text.strip():
-            return _offline(message, "provider returned empty content")
-        return {"ok": True, "source": "deepseek", "model": data.get("model", SETTINGS.deepseek_model),
-                "text": text.strip(), "usage": data.get("usage", {})}
-    except Exception as exc:
-        return _offline(message, f"{type(exc).__name__}")
+        return _offline(message, "OLLAMA_API_KEY not set")
+    url = SETTINGS.ollama_base_url + "/v1/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {SETTINGS.ollama_api_key}",
+        "Content-Type": "application/json", "User-Agent": USER_AGENT}
+    errors: list[str] = []
+    for model in _models():
+        payload = {
+            "model": model,
+            "messages": [{"role": "system", "content": system or SYSTEM_PROMPT},
+                         {"role": "user", "content": message}],
+            "max_tokens": max_tokens or SETTINGS.request_token_budget,
+            "temperature": temperature,
+            "stream": False,
+        }
+        try:
+            with httpx.Client(timeout=60) as client:
+                r = client.post(url, json=payload, headers=headers)
+            if r.status_code >= 400:
+                errors.append(f"{model}: HTTP {r.status_code}")
+                continue
+            data = r.json()
+            text = (data.get("choices") or [{}])[0].get("message", {}).get("content") or ""
+            if not text.strip():
+                errors.append(f"{model}: empty content")
+                continue
+            return {"ok": True, "source": "ollama",
+                    "model": data.get("model", model),
+                    "text": text.strip(), "usage": data.get("usage", {})}
+        except Exception as exc:  # noqa: BLE001 - reported, never raised
+            errors.append(f"{model}: {type(exc).__name__}")
+    return _offline(message, " | ".join(errors)[:200] or "no model answered")
 
 
 def status() -> dict[str, Any]:
     return {**MODEL_INFO, "fallback": "deterministic offline mode", "thinking": "disabled",
-            "base_url_configured": bool(SETTINGS.deepseek_base_url)}
+            "base_url_configured": bool(SETTINGS.ollama_base_url)}
 
 
 
@@ -143,6 +160,6 @@ def draft_skill_spec(name: str, description: str, category: str = "energy") -> d
     spec.setdefault("manifest", {})
     spec["manifest"].update({"name": name, "version": spec["manifest"].get("version", "0.1.0"),
                              "category": category})
-    spec["source"] = "deepseek"
-    spec["model"] = res.get("model", SETTINGS.deepseek_model)
+    spec["source"] = "ollama"
+    spec["model"] = res.get("model", SETTINGS.ollama_model)
     return spec
